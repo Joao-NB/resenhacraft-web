@@ -28,7 +28,7 @@ Para rodar os testes:
 
 - public/index.html: conteúdo da página.
 - public/styles.css: interface responsiva.
-- public/scene.js: ilustrações originais em Canvas.
+- public/world-motion.js: parallax leve, troca de paisagens e animações de entrada.
 - public/app.js: navegação, cópia de IP, progresso da instalação e filtros dos mods.
 - public/config.js: configurações de endereço, download e vídeo.
 - public/assets/modpack.json e modpack.js: manifesto da versão.
@@ -68,3 +68,7 @@ a página pública apresenta "Download em preparação", sem links quebrados.
 Não copie o ZIP para dist/ nem comite arquivos de vídeo grandes. Vídeo local
 fica disponível somente no desenvolvimento; para o site público, prefira vídeo
 hospedado por URL de incorporação.
+
+## Design atualizado
+As paisagens em public/assets/valley.jpg, wilds.jpg e farm.jpg são artes conceituais originais geradas para este site, não capturas do servidor. A fonte local Resenha Pixel é criada pelo script scripts/make-font.py e não necessita acesso externo. O guia recomenda um perfil separado e preserva mundos pessoais.
+

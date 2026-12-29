@@ -26,7 +26,7 @@
     const t=document.querySelector("#toast");t.hidden=false;t.textContent=message;
     clearTimeout(timer);timer=setTimeout(()=>{t.hidden=true;},2800);
   }
-  async function copy(value){
+  async function copy(value,button){
     try{
       if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
       else{
@@ -34,10 +34,24 @@
         const success=document.execCommand("copy");input.remove();if(!success)throw new Error("clipboard unavailable");
       }
       notify("Copiado!");
+      if(button){
+        const label=button.querySelector("[data-copy-label]");
+        const original=label?.dataset.original || label?.textContent || "";
+        if(label){label.dataset.original=original;label.textContent="Copiado!";}
+        button.classList.remove("copied"); void button.offsetWidth; button.classList.add("copied");
+        if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          for(let i=0;i<8;i++){
+            const spark=document.createElement("i");spark.className="copy-particle";spark.setAttribute("aria-hidden","true");
+            const angle=i*Math.PI/4; spark.style.setProperty("--dx",(Math.cos(angle)*75)+"px");spark.style.setProperty("--dy",(Math.sin(angle)*48)+"px");
+            button.append(spark);setTimeout(()=>spark.remove(),700);
+          }
+        }
+        clearTimeout(button.copyTimer);button.copyTimer=setTimeout(()=>{button.classList.remove("copied");if(label)label.textContent=original;},2200);
+      }
     }catch{notify("Não foi possível copiar. Selecione o texto manualmente.");}
   }
-  document.querySelectorAll("[data-copy-server]").forEach(el=>el.addEventListener("click",()=>copy(server)));
-  document.querySelectorAll("[data-copy]").forEach(el=>el.addEventListener("click",()=>copy(el.dataset.copy)));
+  document.querySelectorAll("[data-copy-server]").forEach(el=>el.addEventListener("click",()=>copy(server,el)));
+  document.querySelectorAll("[data-copy]").forEach(el=>el.addEventListener("click",()=>copy(el.dataset.copy,el)));
 
   const menu=document.querySelector(".menu-toggle"),nav=document.querySelector("#nav");
   function closeMenu(){menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Abrir menu");nav.classList.remove("open");}
@@ -50,7 +64,7 @@
 
   // The checklist is local to the current browser. No account or tracking.
   const steps=[...document.querySelectorAll("[data-step]")],progress=document.querySelector("#progress-fill"),progressText=document.querySelector("#progress-label"),progressRole=document.querySelector(".progress-track");
-  const key="resenhacraft-install-checklist-v1";
+  const key="resenhacraft-install-checklist-v2";
   let saved=[];
   try{saved=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(saved))saved=[];}catch{}
   steps.forEach(input=>input.checked=saved.includes(input.dataset.step));
@@ -59,7 +73,7 @@
     steps.forEach(el=>el.closest(".step").classList.toggle("is-done",el.checked));
     progress.style.width=(complete.length/steps.length*100)+"%";
     progressText.textContent=complete.length===steps.length?"Tudo pronto para jogar!":complete.length+" de "+steps.length+" etapas";
-    progressRole.setAttribute("aria-valuenow",complete.length);
+    progressRole.setAttribute("aria-valuemax",steps.length); progressRole.setAttribute("aria-valuenow",complete.length);
     try{localStorage.setItem(key,JSON.stringify(complete));}catch{}
   }
   steps.forEach(input=>input.addEventListener("change",updateProgress));
@@ -151,4 +165,6 @@
     }catch(error){console.warn("URL de vídeo inválida.",error);}
   }
 })();
+
+
 

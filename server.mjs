@@ -20,7 +20,7 @@ const types = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg",
-  ".svg": "image/svg+xml", ".ico": "image/x-icon",
+  ".svg": "image/svg+xml", ".ico": "image/x-icon", ".ttf": "font/ttf",
   ".zip": "application/zip", ".mp4": "video/mp4", ".webm": "video/webm",
   ".txt": "text/plain; charset=utf-8"
 };
@@ -90,3 +90,4 @@ server.listen(port, host, () => {
   console.log("  Abra no seu navegador: http://" + host + ":" + port + "/");
   console.log("  Mantenha este terminal aberto. Ctrl+C encerra.\n");
 });
+
