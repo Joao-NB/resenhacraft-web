@@ -61,13 +61,11 @@ O repositório Git deve conter somente o código, não o ZIP de 354 MiB. O build
     npm.cmd run build
 
 A Vercel usa o arquivo vercel.json para publicar dist/ sem dependências de framework.
-O download local continua funcionando em npm.cmd run dev. Para disponibilizar o ZIP
-no site hospedado, configure PUBLIC_DOWNLOAD_URL na Vercel com a URL HTTPS de
-um arquivo público cuja redistribuição foi autorizada. Se a variável estiver vazia,
-a página pública apresenta "Download em preparação", sem links quebrados.
-Não copie o ZIP para dist/ nem comite arquivos de vídeo grandes. Vídeo local
-fica disponível somente no desenvolvimento; para o site público, prefira vídeo
-hospedado por URL de incorporação.
+O download público é o instalador ZIP em public/assets/ResenhaCraft-Instalador-1.0.0.zip. Ele consulta o Modrinth por SHA-512, prepara uma pasta independente e cria o ZIP final quando todos os 78 arquivos de mods e recursos forem validados. Arquivos indisponíveis exigem obtenção manual nos canais oficiais; o script informa quais, sem usar versões substitutas. As configurações estão incluídas. Não modifica .minecraft. Para atualizar, execute python scripts/make-installer.py com o ZIP local atualizado.
+
+O pacote integral de 354 MiB permanece local: não foi incluído no repositório nem no deploy. O vídeo deve usar uma URL pública de incorporação.
+  
+O favicon, ícone do servidor e arte Open Graph são gerados por scripts/make-brand.py. O server-icon.png (64×64) deve ser enviado à raiz do servidor Minecraft; a imagem Open Graph usa 1200×630.
 
 ## Design atualizado
 As paisagens em public/assets/valley.jpg, wilds.jpg e farm.jpg são artes conceituais originais geradas para este site, não capturas do servidor. A fonte local Resenha Pixel é criada pelo script scripts/make-font.py e não necessita acesso externo. O guia recomenda um perfil separado e preserva mundos pessoais.

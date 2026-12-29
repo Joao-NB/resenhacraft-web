@@ -6,6 +6,25 @@
 <meta name="theme-color" content="#12221d">
 <meta name="description" content="Res3nhaCraft: um mundo de Minecraft Java para explorar, construir e viver boas histórias com os amigos.">
 <title>Res3nhaCraft — A aventura é nossa</title>
+<link rel="canonical" href="https://resenhacraft-web.vercel.app/">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/server-icon.png">
+<link rel="apple-touch-icon" href="assets/resenha-icon-preview.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Res3nhaCraft">
+<meta property="og:title" content="Res3nhaCraft — A aventura é nossa">
+<meta property="og:description" content="Explore, construa e viva novas histórias com a Resenha Reformada. Minecraft Java 1.21.1 • NeoForge.">
+<meta property="og:url" content="https://resenhacraft-web.vercel.app/">
+<meta property="og:image" content="https://resenhacraft-web.vercel.app/assets/opengraph.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Res3nhaCraft: paisagem medieval em pixel art, com montanhas, uma capela e rio.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Res3nhaCraft — A aventura é nossa">
+<meta name="twitter:description" content="Nossa aventura no Minecraft Java.">
+<meta name="twitter:image" content="https://resenhacraft-web.vercel.app/assets/opengraph.jpg">
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" as="image" href="assets/valley.jpg">
 <script src="config.js" defer></script>
@@ -42,7 +61,7 @@
       <p class="hero-tagline">A aventura é nossa.</p>
       <p class="hero-description">Entre em um vale de possibilidades. Construa seu lar, desbrave o desconhecido e escreva sua história com a Resenha Reformada.</p>
       <div class="hero-actions">
-        <a class="button button-primary" data-download href="downloads/ResenhaCraft-Modpack-1.0.0.zip" download><span class="button-label">Baixar modpack</span><span aria-hidden="true">↓</span></a>
+        <a class="button button-primary" href="#download"><span class="button-label">Baixar modpack</span><span aria-hidden="true">↓</span></a>
         <a class="button button-secondary" href="#instalar">Como instalar <span aria-hidden="true">↗</span></a>
       </div>
       <button class="wood-sign" type="button" data-copy-server aria-label="Copiar IP do servidor">
@@ -61,7 +80,7 @@
     <div><span>Versão do jogo</span><strong>1.21.1 <small>Java Edition</small></strong></div>
     <div><span>Mod loader</span><strong>NeoForge <small>21.1.269</small></strong></div>
     <div><span>Conteúdo</span><strong><span data-count>74</span> <small>arquivos de mods</small></strong></div>
-    <div><span>Pacote</span><strong><span data-size>354 MiB</span> <small>ZIP completo</small></strong></div>
+    <div><span>Pacote</span><strong><span data-size>354 MiB</span> <small>após preparo</small></strong></div>
   </div>
 </section>
 <section id="mundo" class="chapter world-section" data-world="wilds" aria-labelledby="world-title">
@@ -83,12 +102,15 @@
 </section>
 <section id="download" class="chapter download-section" data-world="valley" aria-labelledby="download-title">
   <div class="container download-inner">
-    <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>Um único pacote com os arquivos da versão atual do Res3nhaCraft.</p></div>
+    <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>O instalador prepara a versão exata do nosso mundo, sem mexer no seu Minecraft.</p></div>
     <div class="download-card panel reveal">
-      <div class="file-row"><span class="chest-icon" aria-hidden="true"></span><div><h3>Res3nhaCraft <span data-version>1.0.0</span></h3><p><span data-size>354 MiB</span> · <span data-count>74</span> JARs · ZIP</p></div></div>
+      <div class="file-row"><span class="chest-icon" aria-hidden="true"></span><div><h3>Res3nhaCraft <span data-version>1.0.0</span></h3><p><span data-count>74</span> mods · 4 pacotes de recursos · Windows</p></div></div>
       <div class="pack-contents"><span>Mods</span><span>Pacotes de recursos</span><span>Configurações</span></div>
-      <a class="button button-primary button-full" data-download href="downloads/ResenhaCraft-Modpack-1.0.0.zip" download>Baixar pacote completo <span aria-hidden="true">↓</span></a>
-      <p class="file-note">Não inclui Minecraft, Java, launcher ou mundos pessoais.</p>
+      <a class="loot-download" data-download href="assets/ResenhaCraft-Instalador-1.0.0.zip" download>
+        <span class="loot-chest" aria-hidden="true"><span class="loot-item"></span><span class="loot-spark spark-a"></span><span class="loot-spark spark-b"></span><span class="loot-spark spark-c"></span><span class="loot-lid"></span><span class="loot-base"></span><span class="loot-lock"></span></span>
+        <span class="loot-text"><strong>Desbloquear modpack</strong><small>Baixar instalador ZIP · 71 KiB</small></span><span class="loot-arrow" aria-hidden="true">↓</span>
+      </a>
+      <p class="file-note">Extraia o ZIP e execute <strong>PREPARAR-MODPACK.cmd</strong>. Ele busca os arquivos oficiais e verifica suas versões. São cerca de <span data-size>354 MiB</span> depois do preparo. Alguns arquivos podem exigir download manual; nesse caso, siga o relatório de pendências.</p>
     </div>
   </div>
 </section>
@@ -113,14 +135,14 @@
           <p class="step-tip">Se seu launcher já usa uma pasta separada, utilize o diretório real desse perfil. Não misture os arquivos com outras versões.</p>
         </div></article>
         <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="3"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar download como concluído</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">03</span><h3>Baixe e descompacte o pacote</h3></div>
-          <p>Baixe o ZIP do Res3nhaCraft acima. No Explorador de Arquivos do Windows, clique nele com o botão direito e escolha <strong>Extrair tudo</strong>. Abra a pasta extraída.</p>
-          <div class="file-tree"><span class="tree-root">ResenhaCraft-Modpack-1.0.0</span><span class="folder">mods</span><span class="folder">resourcepacks</span><span class="folder">config</span><span class="tree-file">LEIA-ME.txt</span><span class="tree-file">manifest.json</span></div>
+          <div class="step-head"><span class="step-index">03</span><h3>Prepare o modpack</h3></div>
+          <ol><li>Baixe o <strong>instalador ZIP</strong> acima e escolha <strong>Extrair tudo</strong> no Explorador de Arquivos.</li><li>Abra a pasta extraída e execute <strong>PREPARAR-MODPACK.cmd</strong>. Não é necessário executar como administrador.</li><li>Aguarde a confirmação de que todos os arquivos foram validados. Se aparecer <strong>PENDENCIAS.txt</strong>, baixe as versões exatas indicadas e coloque-as em <code>arquivos-manuais</code>. Execute o instalador novamente.</li><li>Quando estiver pronto, abra a pasta <strong>ResenhaCraft-Modpack</strong>, criada ao lado do instalador.</li></ol>
+          <div class="file-tree"><span class="tree-root">ResenhaCraft-Modpack</span><span class="folder">mods</span><span class="folder">resourcepacks</span><span class="folder">config</span></div>
           <a class="inline-link" href="#download">Voltar ao download ↑</a>
         </div></article>
         <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="4"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar cópia dos arquivos como concluída</span></label><div class="step-body">
           <div class="step-head"><span class="step-index">04</span><h3>Coloque cada pasta em seu lugar</h3></div>
-          <p>Abra o diretório do perfil escolhido no passo 02. Copie as três pastas da extração para ele, mantendo a estrutura abaixo.</p>
+          <p>Abra o diretório do perfil escolhido no passo 02. Copie as três pastas da pasta ResenhaCraft-Modpack preparada para ele, mantendo a estrutura abaixo.</p>
           <div class="folder-map"><div><strong>Da pasta extraída</strong><span class="mini-folder">mods</span><span class="mini-folder">resourcepacks</span><span class="mini-folder">config</span></div><span class="transfer-arrow" aria-hidden="true">→</span><div><strong>Para o perfil</strong><span class="mini-folder">mods</span><span class="mini-folder">resourcepacks</span><span class="mini-folder">config</span></div></div>
           <p>Se estiver atualizando uma instalação anterior, mova a pasta <code>mods</code> antiga para um backup fora do perfil antes de copiar. Guarde cópias de <code>config</code> e <code>resourcepacks</code> se forem substituídas.</p>
           <p class="step-tip">Não coloque o ZIP inteiro dentro de mods. Os arquivos .jar devem ficar diretamente em mods. Não mexa em saves, screenshots ou arquivos de conta.</p>
@@ -149,7 +171,7 @@
 </section>
 <section id="modpack" class="content-section catalog-section" data-world="wilds" aria-labelledby="catalog-title">
   <div class="container">
-    <div class="section-heading reveal"><div><p class="eyebrow">Inventário</p><h2 id="catalog-title">O que vem no pack.</h2></div><p>Confira a lista exata de arquivos do ZIP. As bibliotecas necessárias também estão incluídas.</p></div>
+    <div class="section-heading reveal"><div><p class="eyebrow">Inventário</p><h2 id="catalog-title">O que vem no pack.</h2></div><p>Confira a lista exata de arquivos preparados pelo instalador. As bibliotecas necessárias também estão incluídas.</p></div>
     <div class="catalog-panel panel">
       <div class="catalog-toolbar"><label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Buscar mod</span><input type="search" id="mod-search" placeholder="Buscar no inventário..." autocomplete="off"></label><div class="filter-group" role="group" aria-label="Filtrar mods"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Todos</button><button type="button" class="filter" data-filter="performance" aria-pressed="false">Otimização</button><button type="button" class="filter" data-filter="world" aria-pressed="false">Exploração</button><button type="button" class="filter" data-filter="life" aria-pressed="false">Vida e construção</button><button type="button" class="filter" data-filter="combat" aria-pressed="false">Combate</button></div></div>
       <div class="catalog-indicator"><p id="mod-result" aria-live="polite">74 arquivos de mods</p><button type="button" class="quiet-button" id="toggle-catalog">Mostrar todos</button></div>
@@ -161,7 +183,7 @@
   <div class="container faq-inner">
     <div class="section-heading reveal"><div><p class="eyebrow">Ajuda</p><h2 id="faq-title">Está com<br>alguma dúvida?</h2></div></div>
     <div class="faq-list panel">
-      <details><summary>Preciso instalar cada mod separadamente?</summary><p>Não. O pacote completo contém as pastas prontas para copiar. Confira a disponibilidade do download.</p></details>
+      <details><summary>Preciso instalar cada mod separadamente?</summary><p>O instalador busca automaticamente os arquivos disponíveis no Modrinth, confere suas versões e exibe uma lista caso algum precise ser obtido manualmente. Só prossiga quando os 78 arquivos forem validados.</p></details>
       <details><summary>Posso usar qualquer launcher?</summary><p>Use um launcher de Minecraft Java que suporte NeoForge 21.1.269 e Minecraft 1.21.1. Confira o diretório real do perfil e o Java 21.</p></details>
       <details><summary>O jogo abriu com erro ao carregar mods.</summary><p>Garanta que usou o ZIP atual, sem JARs antigos misturados. Compare a versão do Minecraft e do NeoForge. Envie ao administrador o erro completo ou o arquivo logs/latest.log do perfil.</p></details>
       <details><summary>O modpack vai apagar meus mundos?</summary><p>O pacote não inclui arquivos de mundos. Use o perfil separado do tutorial e preserve seus saves e backups.</p></details>

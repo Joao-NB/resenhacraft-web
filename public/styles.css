@@ -27,3 +27,39 @@ h2,h3,p{margin-top:0}h2{font:700 clamp(38px,5.9vw,82px)/1.04 var(--display);lett
 @media(max-width:760px){html{scroll-padding-top:69px}.container{width:calc(100% - 36px)}.header-inner{height:64px;gap:9px}.brand-name{font-size:12px}.brand-name small{font-size:8px;letter-spacing:1.3px}.brand-block{width:25px;height:25px}.header-cta{display:none}.menu-toggle{display:flex;flex-direction:column;width:42px;height:40px;background:#20372a;border:1px solid #688263;gap:5px;align-items:center;justify-content:center;margin-left:auto}.menu-toggle span{display:block;width:18px;height:2px;background:#e8ead6}.navigation{display:none;position:absolute;top:64px;left:0;right:0;background:#102218;border-bottom:1px solid #607b56;padding:20px 18px;flex-direction:column;align-items:stretch;gap:0}.navigation.open{display:flex}.navigation a{padding:12px 8px;font-size:15px}.navigation a.current::after{display:none}.scenery{inset:0}.scene{inset:0;transform:none!important;background-position:63% center}.scene-shade{background:linear-gradient(90deg,#08180fce,#08180f55),linear-gradient(0deg,#08180f8a,transparent)}.hero{min-height:calc(100svh - 64px);padding:66px 0 34px}.hero-content{margin:0 0 115px}.hero-kicker{font-size:10px;margin-bottom:15px}.hero-logo{font-size:clamp(46px,13.5vw,87px);margin-bottom:23px;line-height:1.02;text-shadow:0 2px #8e8b72,0 4px #6b664f,0 6px #474233,0 8px #1b281b}.hero-tagline{font-size:34px}.hero-description{font-size:15px;margin-bottom:22px}.hero-actions{gap:10px;margin-bottom:25px}.button{padding:12px 17px;min-height:49px;font-size:13px;gap:10px}.hero-actions .button{flex:1 1 auto}.wood-sign{width:min(100%,370px);min-width:0;padding-inline:17px}.wood-sign strong{font-size:17px}.hero-foot{align-items:end;gap:10px}.hero-location{font-size:11px}.hero-location small{font-size:10px}.scroll-cue{font-size:0;gap:0}.scroll-cue span{font-size:20px}.specs{padding:18px 0;gap:14px 8px}.specs>div{padding-left:12px}.specs>div>span{font-size:9px;letter-spacing:.9px}.specs strong{font-size:17px}.specs small{display:block;font-size:10px}.chapter{padding:74px 0}.hero{padding-top:53px;padding-bottom:30px}.chapter-heading>p:not(.eyebrow){font-size:16px}.world-section{min-height:unset}.world-inner{gap:32px}.world-strip{grid-template-columns:1fr}.world-card{display:grid;grid-template-columns:32px 1fr;gap:0 15px;padding:15px 18px}.world-card .pixel-icon{grid-row:1/4;margin:5px 0}.world-card h3{margin-bottom:4px}.world-card p{font-size:13px;margin-bottom:5px}.world-card small{font-size:10px}.farm-section{min-height:70vh}.download-inner,.install-layout,.faq-inner{grid-template-columns:1fr;gap:25px}.download-card{padding:20px}.content-section{padding:60px 0}.section-heading{display:block;margin-bottom:24px}.section-heading>p{margin:15px 0 0}.guide-aside{position:static;grid-template-columns:1fr}.steps-panel{padding:17px 14px 6px}.step{grid-template-columns:25px 1fr;gap:10px}.step-head{gap:8px}.step-head h3{font-size:18px}.step-index{font-size:13px}.step-body{font-size:13px}.folder-map{gap:5px;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}.folder-map>div{padding:7px}.mini-folder{font-size:10px;padding:6px}.mini-folder:before{width:10px;height:9px;margin-right:5px}.folder-map strong{font-size:11px}.catalog-panel{padding:15px}.catalog-grid{grid-template-columns:1fr}.filter-group{gap:4px}.filter{padding:7px;font-size:10px}.faq-list{padding:4px 16px}.faq-inner .section-heading{margin-bottom:0}.final-cta{min-height:57vh}.footer-inner{align-items:flex-start;flex-direction:column;gap:18px}.footer-inner p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.scenery .scene{transform:none!important}.motion-ready .reveal:not(.visible){opacity:1;transform:none}}
 
+/* Loot chest: a compact, original pixel-inspired download control. */
+.loot-download {
+  position:relative;display:flex;align-items:center;gap:18px;padding:19px 20px;
+  min-height:100px;overflow:visible;color:#fff9de;text-decoration:none;
+  background:linear-gradient(110deg,#253323,#354a2b 58%,#273c27);
+  border:2px solid #91a455;box-shadow:inset 0 3px #bacb7850,inset 0 -5px #182810,0 7px 0 #172217,0 12px 25px #0008;
+  transition:transform .22s,box-shadow .22s,background .22s;isolation:isolate;
+}
+.loot-download:hover,.loot-download:focus-visible {
+  color:#fff9de;background:linear-gradient(110deg,#344628,#4c6130 58%,#2b4832);
+  box-shadow:inset 0 3px #d6e79990,inset 0 -5px #263b16,0 7px 0 #172217,0 10px 35px #9ebd4450;
+  transform:translateY(-3px);
+}
+.loot-download:active {transform:translateY(5px);box-shadow:inset 0 3px #bacb7850,0 2px 0 #172217}
+.loot-download:focus-visible {outline:3px solid #eddf9c;outline-offset:5px}
+.loot-text {display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;line-height:1.25}
+.loot-text strong {font-size:clamp(16px,1.7vw,21px);letter-spacing:-.025em}
+.loot-text small {font-size:12px;color:#d9e5b6}
+.loot-arrow {font-size:28px;color:#f0e39e;transition:transform .25s}
+.loot-download:hover .loot-arrow,.loot-download:focus-visible .loot-arrow {transform:translateY(5px)}
+.loot-chest {position:relative;width:66px;height:62px;flex:none;image-rendering:pixelated;filter:drop-shadow(0 5px 0 #141a0d);perspective:160px}
+.loot-lid,.loot-base {display:block;position:absolute;left:4px;width:58px;border:4px solid #3b2412;background:repeating-linear-gradient(0deg,#a5682d 0 7px,#c58d41 7px 13px);box-shadow:inset 4px 0 #e3ae60,inset -4px 0 #71401d,inset 0 -3px #6e401e}
+.loot-base {top:30px;height:30px}
+.loot-lid {top:15px;height:22px;transform-origin:50% 5%;z-index:2;background:repeating-linear-gradient(90deg,#bb7c39 0 8px,#a66a2d 8px 12px);transition:transform .28s cubic-bezier(.2,.7,.15,1.1)}
+.loot-lock {position:absolute;z-index:3;top:32px;left:28px;width:12px;height:15px;background:#e7d388;border:3px solid #725b2b;box-shadow:inset 2px 2px #fff7c2,0 3px #382b15;transition:transform .28s}
+.loot-item {position:absolute;left:27px;top:16px;width:15px;height:15px;transform:translateY(17px) rotate(45deg) scale(.5);background:#77e5c7;border:3px solid #2f967e;box-shadow:inset 3px 3px #c9fff2,0 0 15px #67e7ab;opacity:0;transition:transform .32s,opacity .25s;}
+.loot-spark {position:absolute;width:5px;height:5px;background:#f7dc7d;opacity:0;box-shadow:0 0 7px #e5e186;transition:transform .35s,opacity .35s}
+.spark-a {left:5px;top:17px}.spark-b {right:4px;top:8px}.spark-c {left:26px;top:2px}
+.loot-download:hover .loot-lid,.loot-download:focus-visible .loot-lid {transform:translateY(-12px) rotateX(-36deg) rotateZ(-9deg)}
+.loot-download:hover .loot-lock,.loot-download:focus-visible .loot-lock {transform:translateY(-18px) rotateZ(-9deg)}
+.loot-download:hover .loot-item,.loot-download:focus-visible .loot-item {opacity:1;transform:translateY(-13px) rotate(45deg) scale(1)}
+.loot-download:hover .loot-spark,.loot-download:focus-visible .loot-spark {opacity:1;transform:translateY(-15px)}
+.loot-download:hover .spark-a,.loot-download:focus-visible .spark-a {transform:translate(-8px,-20px)}
+.loot-download:hover .spark-b,.loot-download:focus-visible .spark-b {transform:translate(7px,-19px)}
+@media (max-width:420px){.loot-download{gap:10px;padding:14px 10px}.loot-chest{transform:scale(.88);transform-origin:left center;width:60px}.loot-arrow{font-size:20px}.loot-text small{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.loot-download,.loot-chest *,.loot-arrow{transition:none!important}}
