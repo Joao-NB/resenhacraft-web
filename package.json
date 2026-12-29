@@ -1,0 +1,16 @@
+{
+  "name": "resenhacraft-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site local do ResenhaCraft Reformada",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/scene.js && node --check public/config.js && node scripts/check.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

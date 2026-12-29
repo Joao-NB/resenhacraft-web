@@ -1,0 +1,9 @@
+node_modules/
+public/downloads/
+public/assets/*.mp4
+public/assets/*.webm
+dist/
+.vercel/
+.env*
+*.log
+.DS_Store

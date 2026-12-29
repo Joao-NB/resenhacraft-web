@@ -1,0 +1,6 @@
+{
+  "folders": [
+    { "name": "ResenhaCraft Web", "path": "." }
+  ],
+  "settings": { "editor.formatOnSave": true }
+}

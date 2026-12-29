@@ -1,0 +1,9 @@
+public/downloads/
+public/assets/*.mp4
+public/assets/*.webm
+dist/
+.git/
+.vercel/
+node_modules/
+*.log
+.env*

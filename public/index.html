@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a17">
+  <meta name="description" content="O universo de ResenhaCraft: explore, construa e jogue com a Resenha Reformada. Baixe e instale o modpack.">
+  <title>ResenhaCraft — A aventura é nossa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="assets/modpack.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="ResenhaCraft — início">
+        <span class="mark" aria-hidden="true"><i></i><b></b><em></em></span>
+        <span>RES<span class="brand-number">3</span>NHA<span class="brand-craft">CRAFT</span><small>RESENHA REFORMADA</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="nav" aria-label="Principal">
+        <a href="#mundo">O mundo</a>
+        <a href="#instalar">Como instalar</a>
+        <a href="#modpack">Modpack</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="button button-small header-cta" href="#download">Baixar modpack <span class="arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="main-title">
+      <canvas class="world-scene" id="world-scene" width="1600" height="900" role="img" aria-label="Ilustração original de um mundo em blocos, com montanhas, florestas, rio e vila iluminada ao pôr do sol"></canvas>
+      <div class="hero-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-kicker"><span class="hero-line"></span> MINECRAFT JAVA · SERVIDOR DA RESENHA</p>
+          <h1 id="main-title">O mundo é seu.<br>A aventura<br><em>é nossa.</em></h1>
+          <p class="hero-description">Um novo lar para explorar, desbravar dungeons, construir e viver boas histórias com os amigos.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-download href="downloads/ResenhaCraft-Modpack-1.0.0.zip" download>Baixar o modpack <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button button-glass" href="#instalar">Como instalar <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-server" aria-label="Endereço do servidor Minecraft">
+          <div class="server-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="server-content"><span class="tiny-label">MULTIJOGADOR</span><strong data-server>res3nhacraft.mcsh.gg</strong></div>
+          <button class="icon-button copy-server" type="button" data-copy-server aria-label="Copiar endereço" title="Copiar endereço"><span class="copy-symbol" aria-hidden="true"></span></button>
+        </aside>
+      </div>
+      <div class="hero-bottom">
+        <div class="container hero-meta">
+          <div class="meta-item"><span>Versão do Minecraft</span><strong>1.21.1 <small>Java Edition</small></strong></div>
+          <div class="meta-item"><span>Mod loader</span><strong>NeoForge <small>21.1.269</small></strong></div>
+          <div class="meta-item"><span>Conteúdo</span><strong><span data-count>74</span> <small>arquivos de mods</small></strong></div>
+          <div class="meta-item"><span>Download</span><strong><span data-size>354 MiB</span> <small>ZIP completo</small></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mundo" class="container section world-section" aria-labelledby="world-title">
+      <div class="section-heading">
+        <div><p class="small-heading">EXPLORE DO SEU JEITO</p><h2 id="world-title">Mais possibilidades.<br>O mesmo espírito.</h2></div>
+        <p>Uma experiência vanilla expandida: novos lugares para descobrir, sistemas de construção e agricultura, inimigos e criaturas.</p>
+      </div>
+      <div class="world-grid">
+        <article class="world-card">
+          <canvas class="world-thumb" data-scene="mountains" width="640" height="350" aria-label="Ilustração de montanhas e rios em blocos" role="img"></canvas>
+          <div class="world-card-body"><h3>Explore o desconhecido</h3><p>Terrenos monumentais, biomas, ruínas e estruturas em cada horizonte.</p><span class="mod-names">Tectonic · Terralith · Dungeons and Taverns</span></div>
+        </article>
+        <article class="world-card">
+          <canvas class="world-thumb" data-scene="village" width="640" height="350" aria-label="Ilustração de uma vila e campos em blocos" role="img"></canvas>
+          <div class="world-card-body"><h3>Construa seu refúgio</h3><p>Crie uma fazenda, cuide dos animais e transforme a sua casa em um lar.</p><span class="mod-names">Farm & Charm · Naturalist · Another Furniture</span></div>
+        </article>
+        <article class="world-card">
+          <canvas class="world-thumb" data-scene="ruins" width="640" height="350" aria-label="Ilustração de ruínas antigas em uma floresta" role="img"></canvas>
+          <div class="world-card-body"><h3>Encare novos desafios</h3><p>Criaturas, chefes, dimensões e equipamentos que recompensam a exploração.</p><span class="mod-names">Twilight Forest · Mowzie's Mobs · Simply Swords</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="download-section" aria-labelledby="download-title">
+      <div class="container download-inner">
+        <div class="download-copy">
+          <p class="small-heading">PRONTO PARA JOGAR</p>
+          <h2 id="download-title">Tudo em<br>um único ZIP.</h2>
+          <p>O mesmo conjunto de mods do perfil atual. Sem precisar procurar ou baixar cada mod separadamente.</p>
+        </div>
+        <div class="download-card">
+          <div class="file-row">
+            <div class="file-mark" aria-hidden="true"><span>ZIP</span></div>
+            <div><h3>ResenhaCraft <span data-version>1.0.0</span></h3><p><span data-size>354 MiB</span> · <span data-count>74</span> arquivos de mods</p></div>
+          </div>
+          <a class="button button-primary button-full" data-download href="downloads/ResenhaCraft-Modpack-1.0.0.zip" download>Baixar modpack completo <span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="file-note">Inclui mods, pacotes de recursos e configurações comuns. Não inclui o jogo, Java ou launcher.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar" class="container section install-section" aria-labelledby="install-title">
+      <div class="section-heading">
+        <div><p class="small-heading">COMECE SUA JORNADA</p><h2 id="install-title">Instale em quatro passos.</h2></div>
+        <p>O tutorial funciona com qualquer launcher que permita selecionar a versão correta do Minecraft Java e do NeoForge.</p>
+      </div>
+      <div class="install-layout">
+        <div class="steps-panel">
+          <div class="progress-heading">
+            <div><strong>Seu progresso</strong><span id="progress-label">0 de 4 etapas</span></div>
+            <button class="quiet-button" type="button" id="reset-progress">Reiniciar</button>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Progresso da instalação" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div>
+          <article class="step">
+            <label class="checkbox-step"><input type="checkbox" data-step="1"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar preparação como concluída</span></label>
+            <div class="step-body"><h3>Prepare o jogo <span class="step-index">01</span></h3><p>Instale ou selecione <strong>Minecraft Java 1.21.1</strong>, <strong>NeoForge 21.1.269</strong> e Java 21. Inicie o perfil uma vez; depois, feche Minecraft e o launcher.</p><a class="inline-link" href="https://neoforged.net/" target="_blank" rel="noopener noreferrer">Site oficial do NeoForge ↗</a></div>
+          </article>
+          <article class="step">
+            <label class="checkbox-step"><input type="checkbox" data-step="2"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar pasta do jogo como concluída</span></label>
+            <div class="step-body"><h3>Encontre a pasta do Minecraft <span class="step-index">02</span></h3><p>Pressione <kbd>Win</kbd> + <kbd>R</kbd>, cole o caminho abaixo e aperte Enter. Se o launcher usa uma pasta de instalação específica, abra o diretório configurado para o perfil.</p><div class="code-copy"><code>%appdata%\.minecraft</code><button type="button" data-copy="%appdata%\.minecraft">Copiar <span class="copy-symbol" aria-hidden="true"></span></button></div></div>
+          </article>
+          <article class="step">
+            <label class="checkbox-step"><input type="checkbox" data-step="3"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar extração como concluída</span></label>
+            <div class="step-body"><h3>Extraia e copie os arquivos <span class="step-index">03</span></h3><p>Extraia o ZIP. Faça backup da pasta <code>mods</code> anterior e copie <code>mods</code> e <code>resourcepacks</code> para a pasta do jogo. Copie <code>config</code> se quiser replicar as configurações comuns, após salvar um backup.</p><div class="file-tree" aria-label="Estrutura de pastas"><span class="tree-root">📁 Pasta do perfil</span><span>├─ 📁 mods</span><span>├─ 📁 resourcepacks</span><span>└─ 📁 config <span class="tree-muted">(opcional)</span></span></div><p class="step-tip">Não coloque o ZIP inteiro na pasta mods. Não apague seus mundos na pasta saves.</p></div>
+          </article>
+          <article class="step">
+            <label class="checkbox-step"><input type="checkbox" data-step="4"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar entrada como concluída</span></label>
+            <div class="step-body"><h3>Conecte-se ao servidor <span class="step-index">04</span></h3><p>Abra o perfil NeoForge, entre em <strong>Multijogador → Adicionar servidor</strong> e cole o endereço abaixo. Aceite o pacote de recursos do servidor, se solicitado.</p><div class="code-copy"><code data-server>res3nhacraft.mcsh.gg</code><button type="button" data-copy-server>Copiar <span class="copy-symbol" aria-hidden="true"></span></button></div></div>
+          </article>
+        </div>
+        <aside class="guide-aside">
+          <div class="video-card">
+            <div class="video-preview" id="video-preview">
+              <canvas data-scene="village" width="640" height="360" aria-hidden="true"></canvas>
+              <div class="video-placeholder"><span class="video-icon" aria-hidden="true"></span><strong>Vídeo em preparação</strong></div>
+            </div>
+            <div class="aside-body"><h3>Prefere seguir um vídeo?</h3><p>Em breve, o tutorial do João mostrando todo o processo de instalação.</p></div>
+          </div>
+          <div class="performance-card aside-body">
+            <p class="small-heading">OTIMIZAÇÃO</p>
+            <h3>Mais fluidez, menos travamentos</h3>
+            <p>O modpack já usa Sodium, Lithium, FerriteCore, ModernFix, EntityCulling e Dynamic FPS.</p>
+            <dl class="performance-list">
+              <div><dt>Renderização</dt><dd>6–8 chunks</dd></div>
+              <div><dt>Simulação local</dt><dd>4–5 chunks</dd></div>
+              <div><dt>FPS máximo</dt><dd>60</dd></div>
+              <div><dt>Gráficos</dt><dd>Rápidos</dd></div>
+              <div><dt>Nuvens</dt><dd>Desligadas</dd></div>
+              <div><dt>Entidades</dt><dd>75%</dd></div>
+            </dl>
+            <p class="fine">Comece com 4 GB de RAM alocada em PCs com 8 GB; 5–6 GB em PCs com 16 GB. Ajuste conforme o desempenho, sem shaders em máquinas mais simples.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="modpack" class="container section catalog-section" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><p class="small-heading">O QUE ESTÁ INCLUÍDO</p><h2 id="catalog-title">Conheça o modpack.</h2></div>
+        <p>Veja os arquivos exatos da versão atual. Todas as dependências listadas também acompanham o ZIP.</p>
+      </div>
+      <div class="catalog-panel">
+        <div class="catalog-toolbar">
+          <label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Buscar mod</span><input type="search" id="mod-search" placeholder="Buscar um mod..." autocomplete="off"></label>
+          <div class="filter-group" role="group" aria-label="Filtrar lista de mods">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter" data-filter="performance" aria-pressed="false">Otimização</button>
+            <button type="button" class="filter" data-filter="world" aria-pressed="false">Exploração</button>
+            <button type="button" class="filter" data-filter="life" aria-pressed="false">Construção e vida</button>
+            <button type="button" class="filter" data-filter="combat" aria-pressed="false">Combate</button>
+          </div>
+        </div>
+        <div class="catalog-indicator"><p id="mod-result" aria-live="polite">74 arquivos de mods</p><button type="button" class="quiet-button" id="toggle-catalog">Mostrar todos</button></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <p class="empty-message" id="empty-message" hidden>Nenhum mod corresponde à sua busca.</p>
+      </div>
+    </section>
+
+    <section id="duvidas" class="container faq-section" aria-labelledby="faq-title">
+      <div><p class="small-heading">AJUDA</p><h2 id="faq-title">Dúvidas<br>frequentes.</h2><p>Antes de começar a jogar.</p></div>
+      <div class="faq-list">
+        <details><summary>Preciso instalar os mods individualmente?<span></span></summary><p>Não. O ZIP contém o conjunto completo do perfil atual. Extraia e copie as pastas indicadas no guia.</p></details>
+        <details><summary>Preciso de um launcher específico?<span></span></summary><p>Não. Use um launcher compatível com Minecraft Java, NeoForge 21.1.269 e Java 21. Confirme o diretório em que aquele perfil está instalado.</p></details>
+        <details><summary>O modpack vai apagar meus mundos?<span></span></summary><p>Não inclui mundos ou arquivos de conta. Mesmo assim, faça backup das pastas que substituir e não apague a pasta saves.</p></details>
+        <details><summary>O jogo está lento. O que posso fazer?<span></span></summary><p>Use as sugestões de desempenho acima, reduza a distância de renderização, limite os FPS e desative shaders. Ajuste a memória de acordo com seu PC.</p></details>
+        <details><summary>O servidor deu tempo limite. E agora?<span></span></summary><p>Confira se o servidor está ligado, se o endereço está correto e se está usando a versão de NeoForge e mods compatível. Se continuar, envie ao administrador o horário e o erro. Esta página não consulta o status ao vivo do servidor.</p></details>
+      </div>
+    </section>
+    <section class="final-cta">
+      <div class="container final-inner"><div><h2>Nos vemos dentro do jogo.</h2><p data-server>res3nhacraft.mcsh.gg</p></div><button class="button button-glass" type="button" data-copy-server>Copiar endereço <span class="copy-symbol" aria-hidden="true"></span></button></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="wordmark" href="#top" aria-label="Voltar ao início"><span class="mark" aria-hidden="true"><i></i><b></b><em></em></span><span>RES<span class="brand-number">3</span>NHA<span class="brand-craft">CRAFT</span><small>RESENHA REFORMADA</small></span></a><p>Projeto independente da Resenha Reformada. Não afiliado à Mojang ou Microsoft.</p><a class="footer-link" href="#top">Voltar ao topo ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
