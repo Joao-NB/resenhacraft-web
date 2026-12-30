@@ -10,3 +10,7 @@ dist/
 installer-test/
 installer-test-empty/
 browser-test/
+
+local-packs/
+scripts/desktop/classes/
+scripts/desktop/__pycache__/

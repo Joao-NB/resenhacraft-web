@@ -1,0 +1,2 @@
+0ba376658d5a3ccca572b1517bfc9d6df272176d5f85bcb0f0955b030aa7ba75  ResenhaCraft-Installer-Windows.exe
+71c2c2da2f99a8c0877e850b026fec31b1be342add1a2651c7d645fab4a5a70e  ResenhaCraft-Installer.jar

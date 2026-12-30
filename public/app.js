@@ -4,8 +4,8 @@
   const pack=window.RESENHA_PACK||{mods:[],bytes:0,version:"1.0.0"};
   const server=config.serverAddress||"res3nhacraft.mcsh.gg";
   document.querySelectorAll("[data-server]").forEach(el=>el.textContent=server);
-  document.querySelectorAll("[data-count]").forEach(el=>el.textContent=pack.mods.length||74);
-  document.querySelectorAll("[data-size]").forEach(el=>el.textContent=pack.bytes?Math.round(pack.bytes/(1024*1024))+" MiB":"354 MiB");
+  document.querySelectorAll("[data-count]").forEach(el=>el.textContent=pack.mods.length||104);
+  document.querySelectorAll("[data-size]").forEach(el=>el.textContent=pack.bytes?Math.round(pack.bytes/(1024*1024))+" MiB":"521 MiB");
   document.querySelectorAll("[data-version]").forEach(el=>el.textContent=config.version||pack.version);
   document.querySelectorAll("[data-download]").forEach(el=>{
     if(config.download){el.href=config.download;if(/^https:\/\//i.test(config.download))el.removeAttribute("download");}
@@ -64,7 +64,7 @@
 
   // The checklist is local to the current browser. No account or tracking.
   const steps=[...document.querySelectorAll("[data-step]")],progress=document.querySelector("#progress-fill"),progressText=document.querySelector("#progress-label"),progressRole=document.querySelector(".progress-track");
-  const key="resenhacraft-install-checklist-v3";
+  const key="resenhacraft-install-checklist-v4";
   let saved=[];
   try{saved=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(saved))saved=[];}catch{}
   steps.forEach(input=>input.checked=saved.includes(input.dataset.step));
@@ -82,10 +82,10 @@
 
   // Official metadata is represented by the exact source ZIP filenames.
   const categories={
-    performance: /sodium|lithium|ferritecore|modernfix|entityculling|dynamic.fps/i,
-    world: /terralith|tectonic|dungeons.and.taverns|idas-|integrated_api|t_and_t|twilightforest|towns.and.towers|naturalist|crittersandcompanions|friendsandfoes|aquaculture|xaero|lootr/i,
-    life: /another.furniture|create|aeronautics|carryon|effortlessbuilding|fallingtree|farmersdelight|farm_and_charm|letsdo|fruitsdelight|supplementaries|toms_storage|quark|sophisticatedbackpacks|sable|MouseTweaks|appleskin/i,
-    combat: /mowziesmobs|simplyswords|irons_spellbooks|neotinkers|neomantle|oreganized|artifacts|curios|twilightforest/i
+    performance: /sodium|lithium|ferritecore|modernfix|entityculling|dynamic.fps|immediatelyfast/i,
+    world: /terralith|tectonic|biomesoplenty|smallships|waystones|dungeons.and.taverns|idas-|integrated_api|t_and_t|twilightforest|towns.and.towers|naturalist|crittersandcompanions|friendsandfoes|aquaculture|xaero|lootr/i,
+    life: /another.furniture|mcw-|storage.drawers|handson|create|aeronautics|carryon|effortlessbuilding|fallingtree|farmersdelight|farm_and_charm|letsdo|fruitsdelight|supplementaries|toms_storage|quark|sophisticatedbackpacks|sable|MouseTweaks|appleskin/i,
+    combat: /mowziesmobs|block_factorys_bosses|bettercombat|combat_roll|corpse|simplyswords|irons_spellbooks|neotinkers|neomantle|oreganized|artifacts|curios|twilightforest/i
   };
   const displayNames={
     another_furniture:"Another Furniture",appleskin:"AppleSkin",aquaculture:"Aquaculture 2",architectury:"Architectury API",

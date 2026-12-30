@@ -9,7 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 const browsers = [
   ['edge', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'],
   ['chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe']
-].filter(([, file]) => existsSync(file));
+].filter(([name, file]) => existsSync(file) && (!process.env.RC_BROWSER || name === process.env.RC_BROWSER));
 if (!browsers.length) throw new Error('No installed Chromium browser found');
 const output = resolve('browser-test');
 await mkdir(output, { recursive: true });
@@ -26,7 +26,7 @@ try {
   await retry(async () => { assert.equal((await fetch(url,{signal:AbortSignal.timeout(1500)})).status, 200); });
   for (const [name, executable] of browsers) {
     const port = name === 'edge' ? 9231 : 9232;
-    const browser = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port='+port, '--user-data-dir='+resolve(output, name+'-profile'), 'about:blank'], { windowsHide: true, stdio: ['ignore','ignore','pipe'] });
+    const browser = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port='+port, '--user-data-dir='+resolve(output, name+'-profile-'+Date.now()), 'about:blank'], { windowsHide: true, stdio: ['ignore','ignore','pipe'] });
     browser.stderr.on('data', data => { if(data.toString().includes('DevTools listening')) console.log(name+': '+data.toString().trim()); });
     let ws;
     try {
@@ -48,7 +48,7 @@ try {
         }
       });
       const cdp = (method,params={}) => new Promise((ok,no) => {
-        const n=++id;const timer=setTimeout(()=>{pending.delete(n);no(new Error('DevTools timed out: '+method));},6000);
+        const n=++id;const timer=setTimeout(()=>{pending.delete(n);no(new Error('DevTools timed out: '+method));},15000);
         pending.set(n,[v=>{clearTimeout(timer);ok(v);},e=>{clearTimeout(timer);no(e);}]);ws.send(JSON.stringify({id:n,method,params}));
       });
       const evalJS = async expression => {

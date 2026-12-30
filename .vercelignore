@@ -7,3 +7,6 @@ dist/
 node_modules/
 *.log
 .env*
+
+local-packs/
+scripts/desktop/classes/
