@@ -8,3 +8,5 @@ dist/
 *.log
 .DS_Store
 installer-test/
+installer-test-empty/
+browser-test/

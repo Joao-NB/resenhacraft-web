@@ -64,7 +64,7 @@
 
   // The checklist is local to the current browser. No account or tracking.
   const steps=[...document.querySelectorAll("[data-step]")],progress=document.querySelector("#progress-fill"),progressText=document.querySelector("#progress-label"),progressRole=document.querySelector(".progress-track");
-  const key="resenhacraft-install-checklist-v2";
+  const key="resenhacraft-install-checklist-v3";
   let saved=[];
   try{saved=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(saved))saved=[];}catch{}
   steps.forEach(input=>input.checked=saved.includes(input.dataset.step));

@@ -32,6 +32,7 @@
 <script src="app.js" defer></script><script src="world-motion.js" defer></script>
 </head>
 <body>
+<div class="world-rail" aria-hidden="true"><span class="rail-track"></span><span class="rail-grass"></span></div>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
 <div class="scenery" aria-hidden="true">
   <div class="scene scene-valley active" data-layer="valley"></div>
@@ -47,27 +48,24 @@
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     <nav class="navigation" id="nav" aria-label="Menu principal">
-      <a href="#mundo">O mundo</a><a href="#instalar">Instalação</a><a href="#modpack">Mods</a><a href="#duvidas">Ajuda</a>
+      <a href="#inicio" class="current" aria-current="location">Início</a><a href="#mundo">O mundo</a><a href="#instalar">Como jogar</a><a href="#modpack">Mods</a><a href="#duvidas">Ajuda</a>
     </nav>
     <a class="button button-small header-cta" href="#download">Baixar pack <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 <main id="main">
-<section class="hero chapter" data-world="valley" aria-labelledby="main-title">
+<section id="inicio" class="hero chapter" data-world="valley" aria-labelledby="main-title">
   <div class="container hero-inner">
     <div class="hero-content reveal">
-      <p class="eyebrow hero-kicker"><span class="status-dot"></span> Minecraft Java &nbsp; / &nbsp; 1.21.1</p>
+      <p class="eyebrow hero-kicker"><span class="status-dot"></span> Minecraft Java 1.21.1 · NeoForge</p>
       <h1 id="main-title" class="hero-logo"><span class="logo-top">RES<span class="logo-num">3</span>NHA</span><span class="logo-bottom">CRAFT</span></h1>
       <p class="hero-tagline">A aventura é nossa.</p>
-      <p class="hero-description">Entre em um vale de possibilidades. Construa seu lar, desbrave o desconhecido e escreva sua história com a Resenha Reformada.</p>
+      <p class="hero-description">Um mundo de fantasia, invenções e grandes aventuras. Construa sua história com a Resenha Reformada.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#download"><span class="button-label">Baixar modpack</span><span aria-hidden="true">↓</span></a>
         <a class="button button-secondary" href="#instalar">Como instalar <span aria-hidden="true">↗</span></a>
       </div>
-      <button class="wood-sign" type="button" data-copy-server aria-label="Copiar IP do servidor">
-        <span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong>
-        <span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span>
-      </button>
+
     </div>
     <div class="hero-foot">
       <div class="hero-location"><span class="pixel-star" aria-hidden="true"></span> O vale da Resenha <small>Arte conceitual do nosso universo</small></div>
@@ -75,6 +73,10 @@
     </div>
   </div>
 </section>
+<div class="terrain-divider"><div class="sign-plant">      <button class="wood-sign" type="button" data-copy-server aria-label="Copiar IP do servidor">
+        <span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong>
+        <span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span>
+      </button><span class="sign-post" aria-hidden="true"></span></div><div class="grass-top" aria-hidden="true"></div><div class="dirt-blocks" aria-hidden="true"></div></div>
 <section class="spec-bar" aria-label="Informações do modpack">
   <div class="container specs">
     <div><span>Versão do jogo</span><strong>1.21.1 <small>Java Edition</small></strong></div>
@@ -87,7 +89,7 @@
   <div class="container world-inner">
     <div class="chapter-heading reveal"><p class="eyebrow">O mundo</p><h2 id="world-title">Além do<br><em>horizonte.</em></h2><p>Montanhas gigantes, florestas misteriosas, fortalezas e criaturas que tornam cada jornada diferente.</p></div>
     <div class="world-strip reveal">
-      <article class="world-card"><span class="pixel-icon terrain-icon" aria-hidden="true"></span><h3>Terras inéditas</h3><p>Viaje por novos biomas e terrenos monumentais.</p><small>Terralith · Tectonic</small></article>
+      <article class="world-card"><span class="pixel-icon terrain-icon" aria-hidden="true"></span><h3>Terras inéditas</h3><p>Viaje por novos biomas e terrenos monumentais.</p><small>Terralith · Biomes O’ Plenty</small></article>
       <article class="world-card"><span class="pixel-icon dungeon-icon" aria-hidden="true"></span><h3>Ruínas e mistérios</h3><p>Explore estruturas, torres e a Twilight Forest.</p><small>Dungeons &amp; Taverns · IDAS</small></article>
       <article class="world-card"><span class="pixel-icon sword-icon" aria-hidden="true"></span><h3>Bravura e magia</h3><p>Desafie criaturas, domine armas e feitiços.</p><small>Simply Swords · Iron's Spells · Mowzie's Mobs</small></article>
     </div>
@@ -102,76 +104,67 @@
 </section>
 <section id="download" class="chapter download-section" data-world="valley" aria-labelledby="download-title">
   <div class="container download-inner">
-    <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>O instalador prepara a versão exata do nosso mundo, sem mexer no seu Minecraft.</p></div>
+    <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>Prepare um perfil exclusivo de Minecraft Java e baixe o pacote base. Confira com a administração as atualizações exigidas pelo servidor.</p></div>
     <div class="download-card panel reveal">
       <div class="file-row"><span class="chest-icon" aria-hidden="true"></span><div><h3>Res3nhaCraft <span data-version>1.0.0</span></h3><p><span data-count>74</span> mods · 4 pacotes de recursos · Windows</p></div></div>
       <div class="pack-contents"><span>Mods</span><span>Pacotes de recursos</span><span>Configurações</span></div>
       <a class="loot-download" data-download href="assets/ResenhaCraft-Instalador-1.0.0.zip" download>
         <span class="loot-chest" aria-hidden="true"><span class="loot-item"></span><span class="loot-spark spark-a"></span><span class="loot-spark spark-b"></span><span class="loot-spark spark-c"></span><span class="loot-lid"></span><span class="loot-base"></span><span class="loot-lock"></span></span>
-        <span class="loot-text"><strong>Desbloquear modpack</strong><small>Baixar instalador ZIP · 71 KiB</small></span><span class="loot-arrow" aria-hidden="true">↓</span>
+        <span class="loot-text"><strong>Baixar instalador base</strong><small>Baixar instalador ZIP · 71 KiB</small></span><span class="loot-arrow" aria-hidden="true">↓</span>
       </a>
-      <p class="file-note">Extraia o ZIP e execute <strong>PREPARAR-MODPACK.cmd</strong>. Ele busca os arquivos oficiais e verifica suas versões. São cerca de <span data-size>354 MiB</span> depois do preparo. Alguns arquivos podem exigir download manual; nesse caso, siga o relatório de pendências.</p>
+      <p class="file-note">Extraia o ZIP e execute <strong>PREPARAR-MODPACK.cmd</strong>. Ele busca os arquivos oficiais e verifica suas versões. São cerca de <span data-size>354 MiB</span> depois do preparo. Alguns arquivos podem exigir download manual; siga o relatório de pendências. <strong>Este é o pacote base 1.0.0; confirme as atualizações RPG com a administração antes de entrar.</strong></p>
     </div>
   </div>
 </section>
 <section id="instalar" class="content-section install-section" data-world="farm" aria-labelledby="install-title">
   <div class="container">
-    <div class="section-heading reveal"><div><p class="eyebrow">Guia de viagem</p><h2 id="install-title">Da primeira instalação<br>à primeira aventura.</h2></div><p>Windows · Minecraft Java · Sem launcher obrigatório. Use uma instalação separada para proteger seus mundos e outros modpacks.</p></div>
-    <div class="install-layout">
-      <div class="steps-panel panel">
-        <div class="progress-heading"><div><strong>Seu progresso</strong><span id="progress-label">0 de 6 etapas</span></div><button id="reset-progress" class="quiet-button" type="button">Reiniciar</button></div>
-        <div class="progress-track" role="progressbar" aria-label="Progresso da instalação" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progress-fill"></div></div>
-        <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="1"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar instalação do NeoForge como concluída</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">01</span><h3>Instale a versão correta</h3></div>
-          <p>Abra seu launcher e inicie o <strong>Minecraft Java 1.21.1</strong> pelo menos uma vez. Depois feche o jogo.</p>
-          <ol><li>Baixe o instalador do <strong>NeoForge 21.1.269</strong> na página oficial (Minecraft 1.21.1).</li><li>Abra o instalador .jar com Java 21, selecione <strong>Install client</strong> e confirme a pasta padrão do Minecraft. O launcher oficial normalmente fornece o Java para o jogo; para executar o instalador, use Java 21 se necessário.</li><li>Abra o launcher novamente e confirme que existe um perfil NeoForge 1.21.1. Outros launchers podem oferecer a instalação do NeoForge diretamente.</li></ol>
-          <div class="step-links"><a class="inline-link" href="https://neoforged.net/" target="_blank" rel="noopener noreferrer">NeoForge oficial ↗</a><a class="inline-link" href="https://adoptium.net/" target="_blank" rel="noopener noreferrer">Java 21 ↗</a></div>
-        </div></article>
-        <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="2"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar pasta de instalação como concluída</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">02</span><h3>Crie um perfil exclusivo</h3></div>
-          <p>Pressione <kbd>Win</kbd> + <kbd>R</kbd>, cole o caminho e pressione Enter.</p>
-          <div class="code-copy"><code>%appdata%\.minecraft</code><button type="button" data-copy="%appdata%\.minecraft"><span data-copy-label>Copiar</span><span class="copy-symbol" aria-hidden="true"></span></button></div>
-          <ol><li>Na pasta que abriu, crie uma pasta chamada <strong>Res3nhaCraft</strong>.</li><li>No launcher oficial: <strong>Instalações → perfil NeoForge → Editar → Diretório do jogo</strong>. Selecione a nova pasta. Em outro launcher, escolha o diretório do perfil equivalente, quando disponível.</li><li>Inicie esse perfil uma vez e feche o Minecraft e o launcher.</li></ol>
-          <p class="step-tip">Se seu launcher já usa uma pasta separada, utilize o diretório real desse perfil. Não misture os arquivos com outras versões.</p>
-        </div></article>
-        <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="3"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar download como concluído</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">03</span><h3>Prepare o modpack</h3></div>
-          <ol><li>Baixe o <strong>instalador ZIP</strong> acima e escolha <strong>Extrair tudo</strong> no Explorador de Arquivos.</li><li>Abra a pasta extraída e execute <strong>PREPARAR-MODPACK.cmd</strong>. Não é necessário executar como administrador.</li><li>Aguarde a confirmação de que todos os arquivos foram validados. Se aparecer <strong>PENDENCIAS.txt</strong>, baixe as versões exatas indicadas e coloque-as em <code>arquivos-manuais</code>. Execute o instalador novamente.</li><li>Quando estiver pronto, abra a pasta <strong>ResenhaCraft-Modpack</strong>, criada ao lado do instalador.</li></ol>
-          <div class="file-tree"><span class="tree-root">ResenhaCraft-Modpack</span><span class="folder">mods</span><span class="folder">resourcepacks</span><span class="folder">config</span></div>
-          <a class="inline-link" href="#download">Voltar ao download ↑</a>
-        </div></article>
-        <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="4"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar cópia dos arquivos como concluída</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">04</span><h3>Coloque cada pasta em seu lugar</h3></div>
-          <p>Abra o diretório do perfil escolhido no passo 02. Copie as três pastas da pasta ResenhaCraft-Modpack preparada para ele, mantendo a estrutura abaixo.</p>
-          <div class="folder-map"><div><strong>Da pasta extraída</strong><span class="mini-folder">mods</span><span class="mini-folder">resourcepacks</span><span class="mini-folder">config</span></div><span class="transfer-arrow" aria-hidden="true">→</span><div><strong>Para o perfil</strong><span class="mini-folder">mods</span><span class="mini-folder">resourcepacks</span><span class="mini-folder">config</span></div></div>
-          <p>Se estiver atualizando uma instalação anterior, mova a pasta <code>mods</code> antiga para um backup fora do perfil antes de copiar. Guarde cópias de <code>config</code> e <code>resourcepacks</code> se forem substituídas.</p>
-          <p class="step-tip">Não coloque o ZIP inteiro dentro de mods. Os arquivos .jar devem ficar diretamente em mods. Não mexa em saves, screenshots ou arquivos de conta.</p>
-        </div></article>
-        <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="5"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar vídeo e desempenho como concluídos</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">05</span><h3>Ajuste os visuais e o desempenho</h3></div>
-          <p>Abra o perfil NeoForge. Vá a <strong>Opções → Pacotes de recursos</strong> e ative os pacotes desejados (Fresh Animations, Eyeless Fresh Moves, Soft Weather e tochas 3D). Aceite o pacote do servidor caso seja solicitado.</p>
-          <p>Em <strong>Opções → Configurações de vídeo</strong>, use os ajustes recomendados na ficha de desempenho ao lado. Evite shaders inicialmente.</p>
-        </div></article>
-        <article class="step"><label class="checkbox-step"><input type="checkbox" data-step="6"><span class="custom-check" aria-hidden="true"></span><span class="sr-only">Marcar conexão ao servidor como concluída</span></label><div class="step-body">
-          <div class="step-head"><span class="step-index">06</span><h3>Entre no mundo</h3></div>
-          <p>No menu principal selecione <strong>Multijogador → Adicionar servidor</strong>. Dê o nome Res3nhaCraft e cole o endereço abaixo no campo de IP. Salve e clique em Entrar.</p>
-          <button class="wood-sign wood-sign-small" type="button" data-copy-server><span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong><span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span></button>
-        </div></article>
-      </div>
-      <aside class="guide-aside">
-        <div class="video-card panel"><div class="video-preview" id="video-preview"><div class="video-placeholder"><span class="video-icon" aria-hidden="true"></span><strong>O tutorial em vídeo está a caminho</strong></div></div><div class="aside-body"><h3>Tutorial em vídeo</h3><p>O vídeo do João será disponibilizado aqui. Enquanto isso, siga o guia ao lado.</p></div></div>
-        <div class="performance-card panel aside-body">
-          <h3>Ficha de desempenho</h3><p>Comece por um perfil leve. Sodium, Lithium, FerriteCore, ModernFix e EntityCulling já acompanham o pacote.</p>
-          <dl class="performance-list"><div><dt>Distância de renderização</dt><dd>6–8 chunks</dd></div><div><dt>Simulação local</dt><dd>4–5 chunks</dd></div><div><dt>FPS máximo</dt><dd>60</dd></div><div><dt>Gráficos</dt><dd>Rápidos</dd></div><div><dt>Nuvens</dt><dd>Desligadas</dd></div><div><dt>Distância de entidades</dt><dd>75%</dd></div><div><dt>Shaders</dt><dd>Desligados</dd></div></dl>
-          <p>Memória alocada: comece com <strong>4 GB</strong> em PCs de 8 GB, ou <strong>5–6 GB</strong> em PCs de 16 GB. Ajuste no launcher sem consumir toda a RAM do computador.</p>
-        </div>
-      </aside>
+    <div class="section-heading reveal"><div><p class="eyebrow">Como jogar</p><h2 id="install-title">Sua aventura começa<br>em quatro passos.</h2></div><p>Para Windows e Minecraft Java. Use seu launcher preferido com NeoForge 21.1.269. As imagens abaixo são guias ilustrativos; os menus podem variar.</p></div>
+    <div class="guide-overview panel">
+      <div class="guide-journey"><a href="#passo-1"><span>1</span> Preparar perfil</a><a href="#passo-2"><span>2</span> Baixar e extrair</a><a href="#passo-3"><span>3</span> Copiar pastas</a><a href="#passo-4"><span>4</span> Entrar no mundo</a></div>
+      <div class="progress-heading"><div><strong>Seu progresso</strong><span id="progress-label">0 de 4 etapas</span></div><button id="reset-progress" class="quiet-button" type="button">Reiniciar</button></div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso da instalação" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div>
+    </div>
+    <div class="tutorial-steps">
+      <article class="step guide-step" id="passo-1"><div class="guide-copy">
+        <span class="quest-number">01</span><h3>Prepare o perfil</h3>
+        <p>Abra o Minecraft Java <strong>1.21.1</strong> uma vez e feche. Instale o <strong>NeoForge 21.1.269</strong> (Java 21) ou selecione essa versão diretamente no launcher.</p>
+        <p>Crie uma instalação separada, com diretório próprio, chamada <strong>Res3nhaCraft</strong>. Abra o perfil uma vez, depois feche o jogo e o launcher.</p>
+        <div class="step-links"><a class="inline-link" href="https://neoforged.net/" target="_blank" rel="noopener noreferrer">NeoForge oficial ↗</a><a class="inline-link" href="https://adoptium.net/" target="_blank" rel="noopener noreferrer">Java 21 ↗</a></div>
+        <details class="guide-details"><summary>Onde encontro a pasta do Minecraft?</summary><p>Pressione <kbd>Win</kbd> + <kbd>R</kbd>, cole o caminho e confirme. No launcher, confira o diretório selecionado para o perfil — ele pode ser diferente da pasta padrão.</p><div class="code-copy"><code>%appdata%\.minecraft</code><button type="button" data-copy="%appdata%\.minecraft"><span data-copy-label>Copiar</span></button></div></details>
+        <label class="quest-check"><input type="checkbox" data-step="profile"><span>Perfil preparado</span></label>
+      </div><figure class="guide-figure"><div class="visual-window visual-dark"><div class="visual-title"><span class="window-dot"></span> Configuração de instalação</div><div class="visual-body"><div class="visual-field"><small>Nome da instalação</small><strong>Res3nhaCraft</strong></div><div class="visual-field target"><small>Versão do jogo e loader</small><strong>NeoForge 1.21.1 · 21.1.269</strong></div><div class="visual-field"><small>Diretório do jogo</small><strong>…/Res3nhaCraft</strong></div><div class="visual-action">Salvar instalação</div></div></div><figcaption>Escolha a versão e um diretório separado.</figcaption></figure></article>
+      <article class="step guide-step" id="passo-2"><div class="guide-copy">
+        <span class="quest-number">02</span><h3>Baixe e execute</h3>
+        <p>Baixe o instalador ZIP. No Explorador de Arquivos, clique com o botão direito e escolha <strong>Extrair tudo</strong>. Abra a pasta extraída.</p>
+        <p>Execute <strong>PREPARAR-MODPACK.cmd</strong> e aguarde a validação dos arquivos. Não execute como administrador.</p>
+        <a class="inline-link" href="#download">Voltar ao download ↑</a>
+        <details class="guide-details"><summary>Apareceu PENDENCIAS.txt?</summary><p>Obtenha as versões exatas indicadas no relatório, coloque-as em <code>arquivos-manuais</code> e execute o instalador novamente.</p></details>
+        <label class="quest-check"><input type="checkbox" data-step="download"><span>Pacote preparado</span></label>
+      </div><figure class="guide-figure"><div class="visual-window"><div class="visual-title"><span class="window-dot"></span> Pasta extraída</div><div class="visual-breadcrumb">Downloads › ResenhaCraft-Instalador-1.0.0</div><div class="visual-body file-list"><div class="visual-file target"><span class="visual-terminal" aria-hidden="true">›_</span><span><strong>PREPARAR-MODPACK.cmd</strong><small>Arquivo de comando</small></span><span class="visual-tag">Executar</span></div><div class="visual-file"><span class="visual-doc" aria-hidden="true"></span><span><strong>Preparar-Modpack.ps1</strong><small>Script auxiliar</small></span></div><div class="visual-file"><span class="visual-folder" aria-hidden="true"></span><span><strong>ResenhaCraft-Modpack</strong><small>Pasta criada após preparo</small></span></div></div></div><figcaption>O arquivo destacado prepara os downloads.</figcaption></figure></article>
+      <article class="step guide-step" id="passo-3"><div class="guide-copy">
+        <span class="quest-number">03</span><h3>Coloque as pastas no perfil</h3>
+        <p>Abra <strong>ResenhaCraft-Modpack</strong>, criada pelo instalador. Copie <code>mods</code>, <code>resourcepacks</code> e <code>config</code> para o diretório do perfil do passo 1.</p>
+        <p>Se já tiver mods, faça um backup fora do perfil antes de substituir. Os arquivos <code>.jar</code> ficam diretamente em <code>mods</code>, não dentro do ZIP.</p>
+        <p class="guide-warning">Antes de jogar, confirme com a administração se precisa da atualização RPG do servidor. Não misture versões.</p>
+        <label class="quest-check"><input type="checkbox" data-step="copy"><span>Pastas copiadas</span></label>
+      </div><figure class="guide-figure"><div class="visual-window"><div class="visual-title"><span class="window-dot"></span> Copiar para o perfil</div><div class="visual-transfer"><div><small>ResenhaCraft-Modpack</small><span><i class="visual-folder"></i> mods</span><span><i class="visual-folder"></i> resourcepacks</span><span><i class="visual-folder"></i> config</span></div><b aria-hidden="true">→</b><div class="target"><small>Perfil Res3nhaCraft</small><span><i class="visual-folder"></i> mods</span><span><i class="visual-folder"></i> resourcepacks</span><span><i class="visual-folder"></i> config</span></div></div></div><figcaption>Copie as três pastas para o diretório do jogo.</figcaption></figure></article>
+      <article class="step guide-step" id="passo-4"><div class="guide-copy">
+        <span class="quest-number">04</span><h3>Entre na Resenha</h3>
+        <p>Inicie o perfil NeoForge. No jogo, abra <strong>Multijogador → Adicionar servidor</strong>. Dê o nome Res3nhaCraft, cole o IP e entre.</p>
+        <p>Aceite o pacote de recursos do servidor quando solicitado. Se o jogo indicar incompatibilidade de mods, confira as versões com a administração.</p>
+        <button class="wood-sign wood-sign-small" type="button" data-copy-server><span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong><span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span></button>
+        <label class="quest-check"><input type="checkbox" data-step="join"><span>Entrei no servidor</span></label>
+      </div><figure class="guide-figure"><div class="visual-window visual-dark"><div class="visual-title"><span class="window-dot"></span> Adicionar servidor</div><div class="visual-body"><div class="visual-field"><small>Nome</small><strong>Res3nhaCraft</strong></div><div class="visual-field target"><small>Endereço</small><strong data-server>res3nhacraft.mcsh.gg</strong></div><div class="visual-action">Salvar e entrar</div></div></div><figcaption>O IP é o mesmo da placa de entrada.</figcaption></figure></article>
+    </div>
+    <div class="guide-resources">
+      <div class="video-card panel"><div class="video-preview" id="video-preview"><div class="video-placeholder"><span class="video-icon" aria-hidden="true"></span><strong>Tutorial em vídeo em breve</strong></div></div><div class="aside-body"><h3>Prefere acompanhar um vídeo?</h3><p>O vídeo do João será disponibilizado aqui. Enquanto isso, siga o guia acima.</p></div></div>
+      <div class="performance-card panel aside-body"><h3>Jogo mais fluido</h3><p>Se o computador estiver com dificuldades, comece com estes ajustes em Opções → Vídeo.</p><dl class="performance-list"><div><dt>Distância de renderização</dt><dd>6–8 chunks</dd></div><div><dt>FPS máximo</dt><dd>60</dd></div><div><dt>Gráficos</dt><dd>Rápidos</dd></div><div><dt>Nuvens e shaders</dt><dd>Desligados</dd></div></dl><p>Memória: comece com 4 GB em PCs de 8 GB, ou 5–6 GB em PCs de 16 GB. Não aloque toda a RAM.</p></div>
     </div>
   </div>
 </section>
 <section id="modpack" class="content-section catalog-section" data-world="wilds" aria-labelledby="catalog-title">
   <div class="container">
-    <div class="section-heading reveal"><div><p class="eyebrow">Inventário</p><h2 id="catalog-title">O que vem no pack.</h2></div><p>Confira a lista exata de arquivos preparados pelo instalador. As bibliotecas necessárias também estão incluídas.</p></div>
+    <div class="section-heading reveal"><div><p class="eyebrow">Inventário</p><h2 id="catalog-title">O que vem no pacote base.</h2></div><p>Confira a lista dos arquivos preparados pelo instalador base. As bibliotecas necessárias também estão incluídas.</p></div>
     <div class="catalog-panel panel">
       <div class="catalog-toolbar"><label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Buscar mod</span><input type="search" id="mod-search" placeholder="Buscar no inventário..." autocomplete="off"></label><div class="filter-group" role="group" aria-label="Filtrar mods"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Todos</button><button type="button" class="filter" data-filter="performance" aria-pressed="false">Otimização</button><button type="button" class="filter" data-filter="world" aria-pressed="false">Exploração</button><button type="button" class="filter" data-filter="life" aria-pressed="false">Vida e construção</button><button type="button" class="filter" data-filter="combat" aria-pressed="false">Combate</button></div></div>
       <div class="catalog-indicator"><p id="mod-result" aria-live="polite">74 arquivos de mods</p><button type="button" class="quiet-button" id="toggle-catalog">Mostrar todos</button></div>
@@ -183,7 +176,7 @@
   <div class="container faq-inner">
     <div class="section-heading reveal"><div><p class="eyebrow">Ajuda</p><h2 id="faq-title">Está com<br>alguma dúvida?</h2></div></div>
     <div class="faq-list panel">
-      <details><summary>Preciso instalar cada mod separadamente?</summary><p>O instalador busca automaticamente os arquivos disponíveis no Modrinth, confere suas versões e exibe uma lista caso algum precise ser obtido manualmente. Só prossiga quando os 78 arquivos forem validados.</p></details>
+      <details><summary>Preciso instalar cada mod separadamente?</summary><p>O instalador busca automaticamente os arquivos disponíveis no Modrinth, confere suas versões e exibe uma lista caso algum precise ser obtido manualmente. Só prossiga quando todos os arquivos forem validados. Confirme as atualizações exigidas pelo servidor.</p></details>
       <details><summary>Posso usar qualquer launcher?</summary><p>Use um launcher de Minecraft Java que suporte NeoForge 21.1.269 e Minecraft 1.21.1. Confira o diretório real do perfil e o Java 21.</p></details>
       <details><summary>O jogo abriu com erro ao carregar mods.</summary><p>Garanta que usou o ZIP atual, sem JARs antigos misturados. Compare a versão do Minecraft e do NeoForge. Envie ao administrador o erro completo ou o arquivo logs/latest.log do perfil.</p></details>
       <details><summary>O modpack vai apagar meus mundos?</summary><p>O pacote não inclui arquivos de mundos. Use o perfil separado do tutorial e preserve seus saves e backups.</p></details>

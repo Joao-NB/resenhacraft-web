@@ -70,3 +70,8 @@ O favicon, ícone do servidor e arte Open Graph são gerados por scripts/make-br
 ## Design atualizado
 As paisagens em public/assets/valley.jpg, wilds.jpg e farm.jpg são artes conceituais originais geradas para este site, não capturas do servidor. A fonte local Resenha Pixel é criada pelo script scripts/make-font.py e não necessita acesso externo. O guia recomenda um perfil separado e preserva mundos pessoais.
 
+## Interface e testes de navegador
+
+O guia apresenta quatro etapas, com exemplos visuais ilustrativos e checklist salvo no próprio navegador. O pacote público é a base 1.0.0; confirme as atualizações exigidas pelo servidor. Parallax e transições respeitam a preferência por movimento reduzido.
+
+No Windows com Edge e Chrome instalados, execute npm run check:browser para abrir os navegadores headless e verificar as interações e o layout. Os PNGs de teste ficam em browser-test/, que não é publicado.

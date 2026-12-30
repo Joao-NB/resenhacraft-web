@@ -8,7 +8,8 @@
     "dev": "node server.mjs",
     "start": "node server.mjs",
     "check": "node --check server.mjs && node --check public/app.js && node --check public/world-motion.js && node --check public/config.js && node scripts/check.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "check:browser": "node scripts/browser-check.mjs"
   },
   "engines": {
     "node": "24.x"
