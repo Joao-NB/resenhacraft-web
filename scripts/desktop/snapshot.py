@@ -54,14 +54,14 @@ defaults=['renderDistance:8','simulationDistance:5','maxFps:60','graphicsMode:0'
 (res/'configs.txt').write_text('\n'.join(configs)+'\n',encoding='utf-8')
 (res/'manifest.tsv').write_text('\n'.join('\t'.join(str(f[k]) for k in ('folder','name','bytes','sha512','url')) for f in files)+'\n',encoding='utf-8')
 shutil.copyfile(assets/'server-icon.png',res/'icon.png')
-pack={'version':'2.0.2','minecraft':'1.21.1','neoforge':'21.1.269','bytes':sum(f['bytes'] for f in files),'mods':mods,'resourcepacks':len(files)-len(mods)}
+pack={'version':'2.1.0','minecraft':'1.21.1','neoforge':'21.1.269','bytes':sum(f['bytes'] for f in files),'mods':mods,'resourcepacks':len(files)-len(mods)}
 (assets/'modpack.json').write_text(json.dumps(pack,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (assets/'modpack.js').write_text('window.RESENHA_PACK='+json.dumps(pack,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
 # Local backup package. Do not redistribute third-party JARs through the public repository.
-offline=root/'local-packs/ResenhaCraft-2.0.2-Offline.zip'
+offline=root/'local-packs/ResenhaCraft-2.1.0-Offline.zip'
 with zipfile.ZipFile(offline,'w',compression=zipfile.ZIP_STORED) as z:
     for f in files: z.write(profile/f['folder']/f['name'],f['folder']+'/'+f['name'])
-    z.writestr('LEIA-ME.txt','Use o instalador ResenhaCraft 2.0.2 e selecione este ZIP como origem local. Pacote privado, não publique arquivos de terceiros sem permissões.')
+    z.writestr('LEIA-ME.txt','Use o instalador ResenhaCraft 2.1.0 e selecione este ZIP como origem local. Pacote privado, não publique arquivos de terceiros sem permissões.')
 with zipfile.ZipFile(offline) as z:
     assert z.testzip() is None
     for f in files:

@@ -210,3 +210,13 @@ html{scroll-padding-top:94px;scrollbar-color:#85b64d #281d13}
 @media(max-width:760px){html{scroll-padding-top:82px}.header-inner{height:70px}.header .brand-name{font-size:14px}.header .brand-block{width:37px;height:37px}.navigation{display:none;top:70px;margin:0;border:1px solid #a7915a;background:#1b261c;gap:0}.navigation.open{display:flex}.navigation a{font-size:14px;padding:14px;border:0;border-bottom:1px solid #917f4d33}.navigation a.current::after{left:12px;right:auto;width:40px}.hero{padding:45px 0 180px;min-height:calc(100svh - 74px)}.terrain-divider{height:64px}.sign-plant{height:173px;bottom:36px}.sign-post{height:66px;width:26px}.button{min-height:52px}.header-cta{min-height:40px}.platform-options{gap:14px}}
 @media(prefers-reduced-motion:reduce){.button:hover,.button:active,.wood-sign:hover,.wood-sign:active{transform:none}.button,.wood-sign,.navigation a{transition:none}}
 @media(max-width:760px){.navigation{position:absolute;left:0;right:0;width:100%;top:70px;z-index:20;flex-direction:column}}
+
+/* Guia 2.1 — capturas verdadeiras, legíveis em desktop e no celular. */
+.guide-journey{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guide-step.step{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:28px}
+.platform-help{display:grid;grid-template-columns:65px minmax(0,1fr);gap:8px 11px;padding:13px;background:#101d14;border:1px solid #536c4e;margin:14px 0;font-size:13px;color:#d5dfce}
+.platform-help .command-line{grid-column:1/-1;margin:2px 0;overflow-wrap:anywhere}
+.shot-link{display:block;transition:transform .18s ease,filter .18s ease}
+.shot-link:hover,.shot-link:focus-visible{transform:translateY(-3px);filter:brightness(1.06)}
+@media(max-width:760px){.guide-step.step{grid-template-columns:minmax(0,1fr);gap:18px}.guide-journey{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.guide-journey a{flex-direction:column;text-align:center;gap:5px;font-size:11px}.platform-help{grid-template-columns:64px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.shot-link:hover,.shot-link:focus-visible{transform:none}}

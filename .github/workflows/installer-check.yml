@@ -1,0 +1,26 @@
+name: Testar instalador
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Executar o JAR publicado e validar os perfis em Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          java -Djava.awt.headless=true -jar public/assets/ResenhaCraft-Installer.jar --self-test
+          mkdir -p /tmp/rc-classes
+          javac --release 17 -encoding UTF-8 -d /tmp/rc-classes scripts/desktop/ResenhaInstaller.java scripts/desktop/ProfileDiscovery.java scripts/desktop/InstallerTests.java
+          java -Djava.awt.headless=true -cp /tmp/rc-classes:scripts/desktop/resources InstallerTests --detect-only /tmp/rc-profiles
+      - name: Verificar fontes oficiais por SHA-512
+        run: python3 scripts/desktop/check-sources.py

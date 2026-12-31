@@ -106,55 +106,46 @@
   <div class="container download-inner">
     <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>Escolha seu sistema e abra o instalador gráfico. Ele encontra o perfil, prepara os arquivos oficiais e configura seu inventário.</p></div>
     <div class="download-card panel reveal">
-      <div class="file-row"><span class="chest-icon" aria-hidden="true"></span><div><h3>Res3nhaCraft <span data-version>2.0.2</span></h3><p><span data-count>104</span> mods · 5 pacotes de recursos · Windows e Linux</p></div></div>
+      <div class="file-row"><span class="chest-icon" aria-hidden="true"></span><div><h3>Res3nhaCraft <span data-version>2.1.0</span></h3><p><span data-count>104</span> mods · 5 pacotes de recursos · Windows e Linux</p></div></div>
       <div class="pack-contents"><span>Mods</span><span>Pacotes de recursos</span><span>Configurações</span><span>Teclas</span><span>Backup</span></div>
       <a class="loot-download" data-download href="assets/ResenhaCraft-Installer-Windows.exe" download>
         <span class="loot-chest" aria-hidden="true"><span class="loot-item"></span><span class="loot-spark spark-a"></span><span class="loot-spark spark-b"></span><span class="loot-spark spark-c"></span><span class="loot-lid"></span><span class="loot-base"></span><span class="loot-lock"></span></span>
         <span class="loot-text"><strong>Instalar no Windows</strong><small>Aplicativo gráfico · .exe</small></span><span class="loot-arrow" aria-hidden="true">↓</span>
       </a>
-      <div class="platform-options"><a class="button button-secondary" href="assets/ResenhaCraft-Installer.jar" download>Linux / Java <span aria-hidden="true">↓</span></a><a class="inline-link" href="#passo-2">Como usar</a></div>
-      <p class="file-note">Os arquivos são baixados das fontes oficiais e conferidos antes de instalar. Cerca de <span data-size>443 MiB</span> após o preparo. O instalador precisa de Java 17 ou superior (Java 21 para jogar). Caso algum arquivo não esteja disponível online, selecione o ZIP offline fornecido pela administração. <a class="inline-link" href="assets/installer-sha256.txt" download>Verificação SHA-256</a>.</p>
+      <div class="platform-options"><a class="button button-secondary" href="assets/ResenhaCraft-Installer.jar" download>Linux / Java <span aria-hidden="true">↓</span></a><a class="inline-link" href="#passo-1">Como usar</a></div>
+      <p class="file-note">Os arquivos são baixados das fontes oficiais e conferidos antes de instalar. Cerca de <span data-size>443 MiB</span> após o preparo. Recomendado: Java 21. Se alguma fonte estiver indisponível, o instalador informa a pendência e aceita o pacote offline da administração. <a class="inline-link" href="assets/installer-sha256.txt" download>Verificação SHA-256</a>.</p>
     </div>
   </div>
 </section>
 <section id="instalar" class="content-section install-section" data-world="farm" aria-labelledby="install-title">
   <div class="container">
-    <div class="section-heading reveal"><div><p class="eyebrow">Como jogar</p><h2 id="install-title">Sua aventura começa<br>em quatro passos.</h2></div><p>Use seu launcher preferido com NeoForge 21.1.269 e Java 21. O instalador gráfico cuida dos arquivos do modpack; você só precisa confirmar o perfil.</p></div>
+    <div class="section-heading reveal"><div><p class="eyebrow">Como jogar</p><h2 id="install-title">Da instalação à aventura<br>em três passos.</h2></div><p>O instalador encontra o perfil certo, confere os arquivos e prepara tudo para você. Não precisa copiar mods ou alterar configurações à mão.</p></div>
     <div class="guide-overview panel">
-      <div class="guide-journey"><a href="#passo-1"><span>1</span> Preparar perfil</a><a href="#passo-2"><span>2</span> Abrir aplicativo</a><a href="#passo-3"><span>3</span> Instalar</a><a href="#passo-4"><span>4</span> Entrar no mundo</a></div>
-      <div class="progress-heading"><div><strong>Seu progresso</strong><span id="progress-label">0 de 4 etapas</span></div><button id="reset-progress" class="quiet-button" type="button">Reiniciar</button></div>
-      <div class="progress-track" role="progressbar" aria-label="Progresso da instalação" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div>
+      <div class="guide-journey"><a href="#passo-1"><span>1</span> Abrir e escolher</a><a href="#passo-2"><span>2</span> Instalar</a><a href="#passo-3"><span>3</span> Jogar</a></div>
+      <div class="progress-heading"><div><strong>Seu progresso</strong><span id="progress-label">0 de 3 etapas</span></div><button id="reset-progress" class="quiet-button" type="button">Reiniciar</button></div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso da instalação" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="progress-fill"></div></div>
     </div>
     <div class="tutorial-steps">
       <article class="step guide-step" id="passo-1"><div class="guide-copy">
-        <span class="quest-number">01</span><h3>Abra o perfil certo</h3>
-        <p>Instale o Minecraft Java <strong>1.21.1</strong> com <strong>NeoForge 21.1.269</strong> e Java 21. Abra o perfil uma vez e feche o jogo e o launcher.</p>
-        <p>Se você já tem o perfil <strong>ResenhaCraft</strong>, o instalador tenta localizá-lo automaticamente. Se não, crie um perfil separado e escolha seu diretório no instalador.</p>
-        <a class="inline-link" href="https://neoforged.net/" target="_blank" rel="noopener">Obter NeoForge ↗</a>
-        <label class="quest-check"><input type="checkbox" data-step="profile"><span>Perfil preparado</span></label>
-      </div><figure class="guide-figure"><div class="visual-window visual-dark"><div class="visual-title"><span class="window-dot"></span> Configuração do perfil</div><div class="visual-body"><div class="visual-field"><small>Versão Minecraft</small><strong>1.21.1</strong></div><div class="visual-field target"><small>Carregador de mods</small><strong>NeoForge 21.1.269</strong></div><div class="visual-field"><small>Diretório do jogo</small><strong>ResenhaCraft</strong></div></div></div><figcaption>Exemplo de configuração do launcher.</figcaption></figure></article>
+        <span class="quest-number">01</span><h3>Abra o instalador e confirme o perfil</h3>
+        <p>Feche o Minecraft e o launcher. Baixe o instalador do seu sistema e abra-o. Ele procura automaticamente o perfil <strong>Minecraft 1.21.1 + NeoForge 21.1.269</strong>. Confira o caminho exibido; se houver vários perfis, escolha o seu.</p>
+        <div class="platform-help"><strong>Windows</strong><span>Abra o arquivo .exe.</span><strong>Linux</strong><span>Abra o .jar com Java. Se necessário, abra o terminal na pasta do download e execute:</span><code class="command-line">java -jar ResenhaCraft-Installer.jar</code></div>
+        <details class="guide-details"><summary>O instalador não encontrou meu perfil ou falta Java</summary><p>Instale o <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener">Java 21</a>, se necessário. Abra o Minecraft Java 1.21.1 uma vez. No instalador, clique em <strong>Instalar NeoForge</strong> e execute o JAR oficial em modo Install client (ou selecione NeoForge 21.1.269 no seu launcher). Feche o launcher e clique em Detectar novamente. Se usar uma pasta personalizada, clique em Escolher pasta e selecione a instância correta.</p><p>O Minecraft Launcher pode receber um novo perfil isolado automaticamente se o NeoForge já estiver instalado. No Prism e em outros launchers, crie ou selecione a instância da versão indicada.</p></details>
+        <label class="quest-check"><input type="checkbox" data-step="profile"><span>Perfil confirmado</span></label>
+      </div><figure class="guide-figure"><a class="shot-link" href="assets/installer-profile.png" target="_blank" rel="noopener" aria-label="Ampliar captura da escolha do perfil"><img class="installer-shot" src="assets/installer-profile.png" alt="Interface real do instalador: lista de perfis detectados e contagem de arquivos já corretos, faltantes e a corrigir." loading="lazy"></a><figcaption>Captura real do instalador em um perfil de teste. Clique para ampliar.</figcaption></figure></article>
       <article class="step guide-step" id="passo-2"><div class="guide-copy">
-        <span class="quest-number">02</span><h3>Abra o instalador</h3>
-        <p>No Windows, execute <strong>ResenhaCraft-Installer-Windows.exe</strong>. Não é necessário administrador.</p>
-        <p>No Linux, abra o JAR com Java ou execute no terminal:</p>
-        <code class="command-line">java -jar ResenhaCraft-Installer.jar</code>
-        <p>Se faltar o Java, instale o Java 21 de uma fonte oficial. O executável ainda não possui assinatura de editor. Se o Windows alertar sobre o aplicativo, confira a origem e o SHA-256; mantenha as proteções do sistema ativadas.</p>
-        <a class="inline-link" href="#download">Voltar ao download ↑</a>
-        <label class="quest-check"><input type="checkbox" data-step="download"><span>Instalador aberto</span></label>
-      </div><figure class="guide-figure"><img class="installer-shot" src="assets/installer-preview.png" alt="Interface gráfica do instalador Res3nhaCraft com destino, origem dos arquivos e barra de progresso" loading="lazy"><figcaption>Interface real do instalador, com caminho ilustrativo.</figcaption></figure></article>
-      <article class="step guide-step" id="passo-3"><div class="guide-copy">
-        <span class="quest-number">03</span><h3>Instale com um clique</h3>
-        <p>Confirme o diretório do perfil e escolha <strong>Instalar modpack</strong>. Ele baixa e verifica os arquivos, aplica as configurações e as teclas e guarda um backup dos arquivos anteriores.</p>
-        <p>Se houver arquivos pendentes, selecione a pasta ou ZIP offline disponibilizado pela administração. O instalador não altera o jogo antes de verificar todos os mods e recursos.</p>
+        <span class="quest-number">02</span><h3>Instale com um clique</h3>
+        <p>Clique em <strong>Instalar / atualizar</strong> e confirme o destino. Aguarde a verificação e o preparo dos 104 mods e 5 pacotes de recursos. O instalador reaproveita os arquivos corretos, corrige os antigos e aplica as configurações e teclas.</p>
+        <p>O jogo só é alterado depois que todos os arquivos forem verificados. Seus mundos ficam intactos e os arquivos substituídos são guardados em backup.</p>
+        <details class="guide-details"><summary>Algum download ficou pendente?</summary><p>Abra o relatório indicado pelo instalador. Tente novamente ou use <strong>Usar ZIP ou pasta</strong> para selecionar o pacote offline fornecido pela administração. O cache reaproveita o que já foi baixado.</p></details>
         <label class="quest-check"><input type="checkbox" data-step="copy"><span>Instalação concluída</span></label>
-      </div><figure class="guide-figure"><div class="visual-window visual-dark"><div class="visual-title"><span class="window-dot"></span> O que será preparado</div><div class="visual-body"><div class="visual-field target"><small>Conteúdo</small><strong>104 mods + 5 pacotes de recursos</strong></div><div class="visual-field"><small>Preferências</small><strong>44 configurações + teclas</strong></div><div class="visual-field"><small>Proteção</small><strong>Backup dos arquivos anteriores</strong></div></div></div><figcaption>O instalador verifica tudo antes de alterar o perfil.</figcaption></figure></article>
-      <article class="step guide-step" id="passo-4"><div class="guide-copy">
-        <span class="quest-number">04</span><h3>Entre na Resenha</h3>
-        <p>Inicie o perfil NeoForge. No jogo, abra <strong>Multijogador → Adicionar servidor</strong>. Dê o nome Res3nhaCraft, cole o IP e entre.</p>
-        <p>Aceite o pacote de recursos do servidor quando solicitado. Se o jogo indicar incompatibilidade de mods, confira as versões com a administração.</p>
+      </div><figure class="guide-figure"><a class="shot-link" href="assets/installer-installing.png" target="_blank" rel="noopener" aria-label="Ampliar captura da instalação"><img class="installer-shot" src="assets/installer-installing.png" alt="Interface real do instalador durante a verificação dos arquivos e barra de progresso." loading="lazy"></a><figcaption>Verificação e instalação em andamento, durante o teste real.</figcaption></figure></article>
+      <article class="step guide-step" id="passo-3"><div class="guide-copy">
+        <span class="quest-number">03</span><h3>Entre na Resenha</h3>
+        <p>Quando o instalador mostrar <strong>109 de 109 arquivos verificados</strong>, abra o launcher, selecione o perfil confirmado e clique em Jogar. No Minecraft, acesse Multijogador → Adicionar servidor e cole o IP abaixo.</p>
         <button class="wood-sign wood-sign-small" type="button" data-copy-server><span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong><span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span></button>
         <label class="quest-check"><input type="checkbox" data-step="join"><span>Entrei no servidor</span></label>
-      </div><figure class="guide-figure"><div class="visual-window visual-dark"><div class="visual-title"><span class="window-dot"></span> Adicionar servidor</div><div class="visual-body"><div class="visual-field"><small>Nome</small><strong>Res3nhaCraft</strong></div><div class="visual-field target"><small>Endereço</small><strong data-server>res3nhacraft.mcsh.gg</strong></div><div class="visual-action">Salvar e entrar</div></div></div><figcaption>O IP é o mesmo da placa de entrada.</figcaption></figure></article>
+      </div><figure class="guide-figure"><a class="shot-link" href="assets/installer-done.png" target="_blank" rel="noopener" aria-label="Ampliar captura da instalação concluída"><img class="installer-shot" src="assets/installer-done.png" alt="Interface real do instalador após a validação bem-sucedida de todos os arquivos." loading="lazy"></a><figcaption>Instalador concluído: nenhuma pendência.</figcaption></figure></article>
     </div>
     <div class="guide-resources">
       <div class="video-card panel"><div class="video-preview" id="video-preview"><div class="video-placeholder"><span class="video-icon" aria-hidden="true"></span><strong>Tutorial em vídeo em breve</strong></div></div><div class="aside-body"><h3>Prefere acompanhar um vídeo?</h3><p>O vídeo do João será disponibilizado aqui. Enquanto isso, siga o guia acima.</p></div></div>
@@ -164,7 +155,7 @@
 </section>
 <section id="modpack" class="content-section catalog-section" data-world="wilds" aria-labelledby="catalog-title">
   <div class="container">
-    <div class="section-heading reveal"><div><p class="eyebrow">Inventário</p><h2 id="catalog-title">O que vem no modpack.</h2></div><p>Confira a lista dos arquivos do perfil RPG 2.0.2. As bibliotecas necessárias também estão incluídas.</p></div>
+    <div class="section-heading reveal"><div><p class="eyebrow">Inventário</p><h2 id="catalog-title">O que vem no modpack.</h2></div><p>Confira a lista dos arquivos do perfil RPG 2.1.0. As bibliotecas necessárias também estão incluídas.</p></div>
     <div class="catalog-panel panel">
       <div class="catalog-toolbar"><label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Buscar mod</span><input type="search" id="mod-search" placeholder="Buscar no inventário..." autocomplete="off"></label><div class="filter-group" role="group" aria-label="Filtrar mods"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Todos</button><button type="button" class="filter" data-filter="performance" aria-pressed="false">Otimização</button><button type="button" class="filter" data-filter="world" aria-pressed="false">Exploração</button><button type="button" class="filter" data-filter="life" aria-pressed="false">Vida e construção</button><button type="button" class="filter" data-filter="combat" aria-pressed="false">Combate</button></div></div>
       <div class="catalog-indicator"><p id="mod-result" aria-live="polite">104 arquivos de mods</p><button type="button" class="quiet-button" id="toggle-catalog">Mostrar todos</button></div>
@@ -176,7 +167,7 @@
   <div class="container faq-inner">
     <div class="section-heading reveal"><div><p class="eyebrow">Ajuda</p><h2 id="faq-title">Está com<br>alguma dúvida?</h2></div></div>
     <div class="faq-list panel">
-      <details><summary>Preciso instalar cada mod separadamente?</summary><p>O instalador busca automaticamente os arquivos disponíveis no Modrinth, confere suas versões e exibe uma lista caso algum precise ser obtido manualmente. Só prossiga quando todos os arquivos forem validados. A lista corresponde ao perfil 2.0.2, com correção do Steam ’n’ Rails e sem Visuality, Particular e AmbientSounds. Radar de entidades desativado, iluminação dinâmica rápida e partículas reduzidas.</p></details>
+      <details><summary>Preciso instalar cada mod separadamente?</summary><p>O instalador verifica o seu perfil e reaproveita arquivos com SHA-512 correto. Arquivos faltantes são buscados nas fontes oficiais; caso alguma fonte esteja indisponível, ele exibe as pendências. Só prossiga quando todos os arquivos forem validados. A lista corresponde ao perfil 2.1.0, com correção do Steam ’n’ Rails e sem Visuality, Particular e AmbientSounds. Radar de entidades desativado, iluminação dinâmica rápida e partículas reduzidas.</p></details>
       <details><summary>Posso usar qualquer launcher?</summary><p>Use um launcher de Minecraft Java que suporte NeoForge 21.1.269 e Minecraft 1.21.1. Confira o diretório real do perfil e o Java 21.</p></details>
       <details><summary>O jogo abriu com erro ao carregar mods.</summary><p>Confirme que o instalador concluiu a verificação, sem JARs antigos misturados. Compare a versão do Minecraft e do NeoForge. Envie ao administrador o erro completo ou o arquivo logs/latest.log do perfil.</p></details>
       <details><summary>O modpack vai apagar meus mundos?</summary><p>O pacote não inclui arquivos de mundos. Use o perfil separado do tutorial e preserve seus saves e backups.</p></details>
