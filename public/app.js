@@ -147,24 +147,4 @@
   }));
   toggle.addEventListener("click",()=>{expanded=!expanded;renderMods();});
   renderMods();
-
-  // Only embed explicitly configured HTTPS providers or local video files.
-  if(config.videoUrl?.trim()){
-    try{
-      const url=new URL(config.videoUrl,location.href);
-      let video;
-      if(/\.(mp4|webm|ogg)$/i.test(url.pathname)&&(url.origin===location.origin||url.protocol==="https:"||url.protocol==="file:")){
-        video=document.createElement("video");video.src=url.href;video.controls=true;video.preload="metadata";
-      }else if(url.protocol==="https:"&&["www.youtube.com","www.youtube-nocookie.com","player.vimeo.com"].includes(url.hostname)){
-        video=document.createElement("iframe");video.src=url.href;video.allowFullscreen=true;video.loading="lazy";video.referrerPolicy="strict-origin-when-cross-origin";video.title=config.videoTitle||"Tutorial";
-      }
-      if(video){
-        document.querySelector("#video-preview").replaceChildren(video);
-        document.querySelector(".video-card .aside-body p").textContent="Acompanhe o vídeo e consulte o passo a passo acima.";
-      }
-    }catch(error){console.warn("URL de vídeo inválida.",error);}
-  }
 })();
-
-
-

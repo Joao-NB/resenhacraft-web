@@ -66,7 +66,7 @@ try {
         const result=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
         await writeFile(resolve(output,name+'-'+suffix+'.png'),Buffer.from(result.data,'base64'));
       };
-      assert.equal(await evalJS('document.querySelectorAll("[data-step]").length'),4);
+      assert.equal(await evalJS('document.querySelectorAll("[data-step]").length'),3);
       assert.equal(await evalJS('document.documentElement.scrollWidth <= innerWidth'),true);
       await screenshot('desktop');
       await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:1370,y:500,pointerType:'mouse'});

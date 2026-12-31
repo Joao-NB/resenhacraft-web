@@ -1,0 +1,88 @@
+import { chromium, firefox, webkit } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const name = process.argv[2] || 'chromium';
+const engine = {edge: chromium, chromium, firefox, webkit}[name];
+assert.ok(engine, 'Unknown browser');
+const server = spawn(process.execPath, ['server.mjs', '--port', '5188'], {stdio:'ignore', windowsHide:true});
+const url = 'http://127.0.0.1:5188/';
+let browser;
+try {
+  for (let i=0; i<100; i++) {
+    try { if ((await fetch(url)).ok) break; } catch {}
+    if (i===99) throw new Error('Site server did not start');
+    await delay(100);
+  }
+  browser = await engine.launch({headless:true, ...(name==='edge'?{channel:'msedge'}:{})});
+  const context = await browser.newContext({viewport:{width:1440,height:900}, reducedMotion:'no-preference'});
+  const page = await context.newPage(), errors=[];
+  page.on('pageerror', err=>errors.push(String(err)));
+  await mkdir('browser-test',{recursive:true});
+  await page.goto(url);
+  await page.waitForFunction(()=>document.documentElement.dataset.motion==='on');
+  assert.equal(await page.locator('[data-step]').count(),3);
+  assert.equal(await page.locator('#passo-3 img,.video-card').count(),0);
+  assert.equal(await page.locator('.guide-figure img').count(),2);
+  assert.equal(await page.locator('.mod-row').count(),12);
+  const noOverflow = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await noOverflow();
+  await page.mouse.move(80,400);
+  await page.waitForFunction(()=>parseFloat(document.querySelector('.scenery').style.getPropertyValue('--px'))>95);
+  await page.mouse.move(1360,400);
+  await page.waitForFunction(()=>parseFloat(document.querySelector('.scenery').style.getPropertyValue('--px'))< -95);
+  assert.notEqual(await page.locator('.scene.active').evaluate(el=>getComputedStyle(el).transform),'none');
+  await page.screenshot({path:'browser-test/'+name+'-hero.png'});
+  await page.locator('.terrain-divider').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('.sign-plant').classList.contains('is-placed'));
+  assert.equal(await page.locator('.sign-assembly').evaluate(el=>getComputedStyle(el).animationName),'place-sign');
+  await page.waitForTimeout(900);
+  await page.screenshot({path:'browser-test/'+name+'-sign.png'});
+  await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto'; document.querySelector('#mundo').scrollIntoView();});
+  await page.waitForFunction(()=>document.querySelector('.scene.active').dataset.layer==='wilds');
+  await page.locator('.world-card').last().scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelectorAll('.world-card.is-in-view').length===3);
+  await page.evaluate(()=>document.querySelector('.farm-section').scrollIntoView());
+  await page.waitForFunction(()=>document.querySelector('.scene.active').dataset.layer==='farm');
+  await page.evaluate(()=>document.querySelector('#passo-3').scrollIntoView());
+  await page.waitForFunction(()=>document.querySelector('#passo-3').classList.contains('is-in-view'));
+  await page.waitForTimeout(850);
+  await page.screenshot({path:'browser-test/'+name+'-tutorial.png'});
+  await page.locator('[data-step]').first().check();
+  assert.equal(await page.locator('.progress-track').getAttribute('aria-valuenow'),'1');
+  await page.locator('#reset-progress').click();
+  assert.equal(await page.locator('.progress-track').getAttribute('aria-valuenow'),'0');
+  assert.ok(await page.locator('.world-rail').evaluate(el=>parseFloat(el.style.getPropertyValue('--progress'))>0));
+  assert.deepEqual(errors,[]);
+  await context.close();
+  const reduced = await browser.newContext({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
+  const other = await reduced.newPage();
+  await other.goto(url);
+  await other.waitForFunction(()=>document.documentElement.dataset.motion==='off');
+  await other.locator('[data-motion-toggle]').click();
+  await other.waitForFunction(()=>document.documentElement.dataset.motion==='on');
+  await other.mouse.move(1360,400);
+  await other.waitForFunction(()=>parseFloat(document.querySelector('.scenery').style.getPropertyValue('--px'))< -95);
+  await other.reload();
+  await other.waitForFunction(()=>document.documentElement.dataset.motion==='on');
+  await other.locator('[data-motion-toggle]').click();
+  await other.waitForFunction(()=>document.documentElement.dataset.motion==='off');
+  await reduced.close();
+  const mobile = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'no-preference'});
+  const phone=await mobile.newPage();
+  await phone.goto(url);
+  await phone.waitForFunction(()=>document.documentElement.dataset.motion==='on');
+  assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await phone.screenshot({path:'browser-test/'+name+'-mobile.png'});
+  await phone.locator('.menu-toggle').click();
+  assert.equal(await phone.locator('.menu-toggle').getAttribute('aria-expanded'),'true');
+  await phone.locator('#nav a[href="#mundo"]').click();
+  await phone.waitForFunction(()=>document.querySelector('.scene.active').dataset.layer==='wilds');
+  console.log(name+': PASS - pointer displacement, sign placement, scroll scenes, reveal, tutorial, motion override/persistence, mobile and progress');
+  await mobile.close();
+} finally {
+  if (browser) await browser.close();
+  server.kill();
+}

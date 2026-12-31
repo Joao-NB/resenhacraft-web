@@ -25,11 +25,11 @@
 <meta name="twitter:title" content="Res3nhaCraft — A aventura é nossa">
 <meta name="twitter:description" content="Nossa aventura no Minecraft Java.">
 <meta name="twitter:image" content="https://resenhacraft-web.vercel.app/assets/opengraph.jpg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=world-20261231">
 <link rel="preload" as="image" href="assets/valley.jpg">
-<script src="config.js" defer></script>
+<script src="config.js?v=world-20261231" defer></script>
 <script src="assets/modpack.js" defer></script>
-<script src="app.js" defer></script><script src="world-motion.js" defer></script>
+<script src="app.js?v=world-20261231" defer></script><script src="world-motion.js?v=world-20261231" defer></script>
 </head>
 <body>
 <div class="world-rail" aria-hidden="true"><span class="rail-track"></span><span class="rail-grass"></span></div>
@@ -67,16 +67,17 @@
       </div>
 
     </div>
+    <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden><span class="motion-indicator" aria-hidden="true"></span><span data-motion-label>Animações</span></button>
     <div class="hero-foot">
       <div class="hero-location"><span class="pixel-star" aria-hidden="true"></span> O vale da Resenha <small>Arte conceitual do nosso universo</small></div>
       <a href="#mundo" class="scroll-cue">Explore o mundo <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
-<div class="terrain-divider"><div class="sign-plant">      <button class="wood-sign" type="button" data-copy-server aria-label="Copiar IP do servidor">
+<div class="terrain-divider"><div class="sign-plant"><div class="sign-assembly"><button class="wood-sign" type="button" data-copy-server aria-label="Copiar IP do servidor">
         <span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong>
         <span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span>
-      </button><span class="sign-post" aria-hidden="true"></span></div><div class="grass-top" aria-hidden="true"></div><div class="dirt-blocks" aria-hidden="true"></div></div>
+      </button><span class="sign-post" aria-hidden="true"></span></div><span class="placement-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="grass-top" aria-hidden="true"></div><div class="dirt-blocks" aria-hidden="true"></div></div>
 <section class="spec-bar" aria-label="Informações do modpack">
   <div class="container specs">
     <div><span>Versão do jogo</span><strong>1.21.1 <small>Java Edition</small></strong></div>
@@ -142,13 +143,12 @@
       </div><figure class="guide-figure"><a class="shot-link" href="assets/installer-installing.png" target="_blank" rel="noopener" aria-label="Ampliar captura da instalação"><img class="installer-shot" src="assets/installer-installing.png" alt="Interface real do instalador durante a verificação dos arquivos e barra de progresso." loading="lazy"></a><figcaption>Verificação e instalação em andamento, durante o teste real.</figcaption></figure></article>
       <article class="step guide-step" id="passo-3"><div class="guide-copy">
         <span class="quest-number">03</span><h3>Entre na Resenha</h3>
-        <p>Quando o instalador mostrar <strong>109 de 109 arquivos verificados</strong>, abra o launcher, selecione o perfil confirmado e clique em Jogar. No Minecraft, acesse Multijogador → Adicionar servidor e cole o IP abaixo.</p>
-        <button class="wood-sign wood-sign-small" type="button" data-copy-server><span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong><span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span></button>
+        <p>Quando o instalador mostrar <strong>109 de 109 arquivos verificados</strong>, abra o launcher, selecione o perfil confirmado e clique em Jogar. No Minecraft, acesse Multijogador → Adicionar servidor e cole o IP do servidor.</p>
+        
         <label class="quest-check"><input type="checkbox" data-step="join"><span>Entrei no servidor</span></label>
-      </div><figure class="guide-figure"><a class="shot-link" href="assets/installer-done.png" target="_blank" rel="noopener" aria-label="Ampliar captura da instalação concluída"><img class="installer-shot" src="assets/installer-done.png" alt="Interface real do instalador após a validação bem-sucedida de todos os arquivos." loading="lazy"></a><figcaption>Instalador concluído: nenhuma pendência.</figcaption></figure></article>
+      </div><div class="join-sign"><button class="wood-sign wood-sign-small" type="button" data-copy-server><span class="sign-label">ENDEREÇO DO SERVIDOR</span><strong data-server>res3nhacraft.mcsh.gg</strong><span class="sign-action"><span class="copy-symbol" aria-hidden="true"></span><span data-copy-label>Copiar IP</span></span></button></div></article>
     </div>
     <div class="guide-resources">
-      <div class="video-card panel"><div class="video-preview" id="video-preview"><div class="video-placeholder"><span class="video-icon" aria-hidden="true"></span><strong>Tutorial em vídeo em breve</strong></div></div><div class="aside-body"><h3>Prefere acompanhar um vídeo?</h3><p>O vídeo do João será disponibilizado aqui. Enquanto isso, siga o guia acima.</p></div></div>
       <div class="performance-card panel aside-body"><h3>Jogo mais fluido</h3><p>Se o computador estiver com dificuldades, comece com estes ajustes em Opções → Vídeo.</p><dl class="performance-list"><div><dt>Distância de renderização</dt><dd>6–8 chunks</dd></div><div><dt>FPS máximo</dt><dd>60</dd></div><div><dt>Gráficos</dt><dd>Rápidos</dd></div><div><dt>Nuvens e shaders</dt><dd>Desligados</dd></div></dl><p>Memória: comece com 4 GB em PCs de 8 GB, ou 5–6 GB em PCs de 16 GB. Não aloque toda a RAM.</p></div>
     </div>
   </div>
