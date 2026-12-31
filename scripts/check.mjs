@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const root=new URL("../public/",import.meta.url);
 const config=await readFile(new URL("config.js",root),"utf8");
 const pack=JSON.parse(await readFile(new URL("assets/modpack.json",root),"utf8"));
-assert.equal(pack.mods.length,104);assert.equal(pack.resourcepacks,5);assert.equal(pack.version,"2.0.1");assert.match(config,/res3nhacraft\.mcsh\.gg/);
+assert.equal(pack.mods.length,104);assert.equal(pack.resourcepacks,5);assert.equal(pack.version,"2.0.2");assert.match(config,/res3nhacraft\.mcsh\.gg/);
 const sums=await readFile(new URL("assets/installer-sha256.txt",root),"utf8");
 for(const name of ["ResenhaCraft-Installer-Windows.exe","ResenhaCraft-Installer.jar"]){
  const bytes=await readFile(new URL("assets/"+name,root));assert.ok(bytes.length>10000);

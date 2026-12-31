@@ -19,7 +19,7 @@ import javax.imageio.ImageIO;
 import static java.nio.file.StandardCopyOption.*;
 
 public class ResenhaInstaller {
- static final String VERSION="2.0.1", MC="1.21.1", LOADER="21.1.269", IP="res3nhacraft.mcsh.gg";
+ static final String VERSION="2.0.2", MC="1.21.1", LOADER="21.1.269", IP="res3nhacraft.mcsh.gg";
  static final Color BG=new Color(15,25,20), PANEL=new Color(24,39,30), LINE=new Color(65,85,58), GREEN=new Color(148,193,93), GOLD=new Color(216,188,121), FG=new Color(239,241,225), MUTED=new Color(164,181,159);
  static final Path HOME=Path.of(System.getProperty("user.home")), STORE=HOME.resolve(".resenhacraft"), CACHE=STORE.resolve("cache");
  static final HttpClient HTTP=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).followRedirects(HttpClient.Redirect.NEVER).build();
@@ -115,6 +115,7 @@ public class ResenhaInstaller {
   LinkedHashMap<String,String> lines=new LinkedHashMap<>();List<String> other=new ArrayList<>();
   for(String line:old.split("\\R")){int k=line.indexOf(':');if(k>0)lines.put(line.substring(0,k),line);else if(!line.isBlank())other.add(line);}
   for(String line:defaults.split("\\R")){int k=line.indexOf(':');if(k>0)lines.putIfAbsent(line.substring(0,k),line);}
+  lines.keySet().removeIf(k->k.startsWith("key_")&&(k.toLowerCase(Locale.ROOT).contains("particular")||k.toLowerCase(Locale.ROOT).contains("visuality")||k.toLowerCase(Locale.ROOT).contains("ambientsounds")));
   for(String line:keys.split("\\R")){int k=line.indexOf(':');if(k>0)lines.put(line.substring(0,k),line);}
   return String.join("\n",other)+(other.isEmpty()?"":"\n")+String.join("\n",lines.values())+"\n";
  }
@@ -125,9 +126,24 @@ public class ResenhaInstaller {
   Path stage=safe(target,".resenha-stage-"+stamp),backup=safe(target,".resenha-backup-"+stamp);Files.createDirectories(stage);
   for(Entry e:all){Path p=safe(stage,e.rel());Files.createDirectories(p.getParent());Files.copy(CACHE.resolve(e.hash),p);if(!verified(p,e))throw new IOException("Falha de verificação de "+e.name);}
   List<String> configs=resource("configs.txt").lines().filter(s->!s.isBlank()).toList();
-  for(String f:configs){Path p=safe(stage,f);Files.createDirectories(p.getParent());Files.writeString(p,resource(f));}
+  for(String f:configs){
+   Path p=safe(stage,f);Files.createDirectories(p.getParent());
+   String content=resource(f);Path live=safe(target,f);
+   if(Files.isRegularFile(live)){
+    String key=null,value=null;
+    if(f.equals("config/lambdynlights.toml")){key="mode";value="\"fast\"";}
+    if(f.equals("config/xaero/minimap/profiles/default.cfg")){key="display_radar";value="false";}
+    if(f.equals("config/xaero/world-map/profiles/default.cfg")){key="display_minimap_radar";value="false";}
+    if(key!=null){
+     String original=Files.readString(live);String pattern="(?m)^([ \t]*"+key+"[ \t]*=[ \t]*).*";
+     // Do not discard any existing preferences. If the key is not present, retain the existing file.
+     content=original.replaceFirst(pattern,"$1"+value);
+    }
+   }
+   Files.writeString(p,content);
+  }
   Path options=safe(target,"options.txt");String old=Files.isRegularFile(options)?Files.readString(options):"";
-  Files.writeString(stage.resolve("options.txt"),mergeOptions(old,resource("keys.txt"),resource("defaults.txt")));
+  Files.writeString(stage.resolve("options.txt"),mergeOptions(old,resource("keys.txt")+"\n"+resource("performance.txt"),resource("defaults.txt")));
   List<String> changes=new ArrayList<>(List.of("mods","resourcepacks","options.txt"));changes.addAll(configs);
   List<String> backed=new ArrayList<>(),applied=new ArrayList<>();Files.createDirectories(backup);
   try{
@@ -135,7 +151,7 @@ public class ResenhaInstaller {
     if(Files.exists(live,LinkOption.NOFOLLOW_LINKS)){Files.createDirectories(save.getParent());Files.move(live,save);backed.add(rel);}
     Files.createDirectories(live.getParent());Files.move(fresh,live);applied.add(rel);
    }
-   for(String retired:List.of("config/visuality","config/particular-common.toml")){Path live=safe(target,retired);if(Files.exists(live,LinkOption.NOFOLLOW_LINKS)){Path save=safe(backup,retired);Files.createDirectories(save.getParent());Files.move(live,save);backed.add(retired);}}
+   for(String retired:List.of("config/visuality","config/particular-common.toml","config/ambientsounds-client.json")){Path live=safe(target,retired);if(Files.exists(live,LinkOption.NOFOLLOW_LINKS)){Path save=safe(backup,retired);Files.createDirectories(save.getParent());Files.move(live,save);backed.add(retired);}}
    Files.writeString(backup.resolve("LEIA-ME.txt"),"Backup anterior à instalação. Preserve esta pasta. Para restaurar, feche o jogo e restaure os arquivos no diretório original.\n");
   }catch(Exception failure){
    try{Collections.reverse(applied);for(String rel:applied){Path live=safe(target,rel),p=safe(stage,"falha/"+rel);Files.createDirectories(p.getParent());Files.move(live,p);}
@@ -158,7 +174,7 @@ public class ResenhaInstaller {
    window=f;root.setBorder(new EmptyBorder(20,25,20,25));
    JPanel top=panel(new BorderLayout(18,0),BG);top.setBorder(new EmptyBorder(0,0,17,0));
    JLabel icon=new JLabel(new ImageIcon(ImageIO.read(ResenhaInstaller.class.getResource("/icon.png")).getScaledInstance(64,64,Image.SCALE_SMOOTH)));
-   top.add(icon,BorderLayout.WEST);JPanel titles=panel(new GridLayout(3,1,0,0),BG);titles.add(label("RES3NHACRAFT",28,GOLD,true));titles.add(label("Prepare sua aventura",16,FG,true));titles.add(label("Minecraft Java 1.21.1  •  NeoForge 21.1.269  •  RPG 2.0.1",12,MUTED,false));top.add(titles,BorderLayout.CENTER);root.add(top,BorderLayout.NORTH);
+   top.add(icon,BorderLayout.WEST);JPanel titles=panel(new GridLayout(3,1,0,0),BG);titles.add(label("RES3NHACRAFT",28,GOLD,true));titles.add(label("Prepare sua aventura",16,FG,true));titles.add(label("Minecraft Java 1.21.1  •  NeoForge 21.1.269  •  RPG 2.0.2",12,MUTED,false));top.add(titles,BorderLayout.CENTER);root.add(top,BorderLayout.NORTH);
    JPanel center=panel(new GridBagLayout(),PANEL);center.setBorder(new CompoundBorder(new LineBorder(LINE),new EmptyBorder(18,20,18,20)));root.add(center,BorderLayout.CENTER);
    GridBagConstraints g=new GridBagConstraints();g.gridx=0;g.gridy=0;g.weightx=1;g.fill=GridBagConstraints.HORIZONTAL;g.insets=new Insets(3,0,3,0);g.anchor=GridBagConstraints.NORTHWEST;
    center.add(label("01   Seu perfil de jogo",18,FG,true),g);g.gridy++;center.add(label("Use uma instalação separada. Mods e recursos antigos serão guardados.",12,MUTED,false),g);g.gridy++;
@@ -212,9 +228,9 @@ public class ResenhaInstaller {
   }
   if(args.length==3&&args[0].equals("--test-backup")){
    Path target=validateTarget(Path.of(args[1]));if(Files.exists(target))throw new IOException("Teste só aceita destino inexistente.");
-   Files.createDirectories(target.resolve("mods"));Files.writeString(target.resolve("mods/old.jar"),"old");Files.createDirectories(target.resolve("saves"));Files.writeString(target.resolve("saves/world-marker"),"preserve");Files.writeString(target.resolve("options.txt"),"renderDistance:12\n");
+   Files.createDirectories(target.resolve("mods"));Files.writeString(target.resolve("mods/old.jar"),"old");Files.createDirectories(target.resolve("saves"));Files.writeString(target.resolve("saves/world-marker"),"preserve");Files.writeString(target.resolve("options.txt"),"renderDistance:12\nparticles:0\nmaxFps:120\n");Files.createDirectories(target.resolve("config/xaero/minimap/profiles"));Files.writeString(target.resolve("config/xaero/minimap/profiles/default.cfg"),"display_radar = true\ncustom = 123\n");
    install(target,Path.of(args[2]),entries(),System.out::println,n->{});
-   try(var backups=Files.list(target)){Path backup=backups.filter(x->x.getFileName().toString().startsWith(".resenha-backup-")).findFirst().orElseThrow();if(!Files.readString(backup.resolve("mods/old.jar")).equals("old")||!Files.readString(target.resolve("saves/world-marker")).equals("preserve")||!Files.readString(target.resolve("options.txt")).contains("renderDistance:12"))throw new IOException("Backup or preservation test failed");}
+   try(var backups=Files.list(target)){Path backup=backups.filter(x->x.getFileName().toString().startsWith(".resenha-backup-")).findFirst().orElseThrow();if(!Files.readString(backup.resolve("mods/old.jar")).equals("old")||!Files.readString(target.resolve("saves/world-marker")).equals("preserve")||!Files.readString(target.resolve("options.txt")).contains("renderDistance:12"))throw new IOException("Backup or preservation test failed");if(!Files.readString(target.resolve("options.txt")).contains("particles:1")||!Files.readString(target.resolve("options.txt")).contains("maxFps:120")||!Files.readString(target.resolve("config/xaero/minimap/profiles/default.cfg")).contains("display_radar = false")||!Files.readString(target.resolve("config/xaero/minimap/profiles/default.cfg")).contains("custom = 123"))throw new IOException("Performance options test failed");}
    System.out.println("OK: backup, mundo preservado e preferencias existentes mantidas.");return;
   }
   if(args.length==3&&args[0].equals("--test-offline")){

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -7,10 +7,10 @@ using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Res3nhaCraft Installer")]
-[assembly: AssemblyDescription("Instalador do modpack Res3nhaCraft 2.0.1")]
+[assembly: AssemblyDescription("Instalador do modpack Res3nhaCraft 2.0.2")]
 [assembly: AssemblyCompany("Resenha Reformada")]
 [assembly: AssemblyProduct("Res3nhaCraft")]
-[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyVersion("2.0.2.0")]
 internal static class Launcher {
  static IEnumerable<string> Candidates() {
   string home=Environment.GetEnvironmentVariable("JAVA_HOME");
@@ -44,7 +44,7 @@ internal static class Launcher {
    if(args.Length==1&&args[0]=="--self-test"){return data.Length>10000&&data[0]==80&&data[1]==75?0:2;}
    string java=null;foreach(string f in Candidates()){if(Compatible(f)){java=f;break;}}
    if(java==null){DialogResult answer=MessageBox.Show("O instalador precisa de Java 17 ou superior. Para jogar Minecraft 1.21.1, recomendamos Java 21.\n\nAbrir a página oficial do Eclipse Temurin Java 21?","Res3nhaCraft • Java necessário",MessageBoxButtons.YesNo,MessageBoxIcon.Information);if(answer==DialogResult.Yes)Process.Start("https://adoptium.net/temurin/releases/?version=21");return 1;}
-   string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ResenhaCraft","installer","2.0.1");
+   string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ResenhaCraft","installer","2.0.2");
    Directory.CreateDirectory(folder);
    string jar=Path.Combine(folder,"ResenhaCraft-"+Guid.NewGuid().ToString("N")+".jar");
    File.WriteAllBytes(jar,data);
