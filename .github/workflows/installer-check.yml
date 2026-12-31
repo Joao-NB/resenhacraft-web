@@ -8,7 +8,7 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -24,3 +24,9 @@ jobs:
           java -Djava.awt.headless=true -cp /tmp/rc-classes:scripts/desktop/resources InstallerTests --detect-only /tmp/rc-profiles
       - name: Verificar fontes oficiais por SHA-512
         run: python3 scripts/desktop/check-sources.py
+      - name: Instalação online completa em perfil Linux limpo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/resenha-online-home
+          java -Djava.awt.headless=true -Duser.home=/tmp/resenha-online-home -jar public/assets/ResenhaCraft-Installer.jar --test-online /tmp/resenha-online-home/.minecraft/ResenhaCraft

@@ -120,7 +120,7 @@ public class ResenhaInstaller {
   for(String line:old.split("\\R")){int k=line.indexOf(':');if(k>0)lines.put(line.substring(0,k),line);else if(!line.isBlank())other.add(line);}
   for(String line:defaults.split("\\R")){int k=line.indexOf(':');if(k>0)lines.putIfAbsent(line.substring(0,k),line);}
   lines.keySet().removeIf(k->k.startsWith("key_")&&(k.toLowerCase(Locale.ROOT).contains("particular")||k.toLowerCase(Locale.ROOT).contains("visuality")||k.toLowerCase(Locale.ROOT).contains("ambientsounds")));
-  for(String line:keys.split("\\R")){int k=line.indexOf(':');if(k>0)lines.put(line.substring(0,k),line);}
+  for(String line:keys.split("\\R")){int k=line.indexOf(':');if(k>0){String key=line.substring(0,k);if(key.equals("resourcePacks")||key.equals("incompatibleResourcePacks"))lines.putIfAbsent(key,line);else lines.put(key,line);}}
   return String.join("\n",other)+(other.isEmpty()?"":"\n")+String.join("\n",lines.values())+"\n";
  }
  static void install(Path input,Path src,List<Entry> all,Consumer<String> log,Consumer<Integer> progress)throws Exception{
@@ -264,6 +264,12 @@ public class ResenhaInstaller {
    install(target,Path.of(args[2]),entries(),System.out::println,n->{});
    try(var backups=Files.list(target)){Path backup=backups.filter(x->x.getFileName().toString().startsWith(".resenha-backup-")).findFirst().orElseThrow();if(!Files.readString(backup.resolve("mods/old.jar")).equals("old")||!Files.readString(target.resolve("saves/world-marker")).equals("preserve")||!Files.readString(target.resolve("options.txt")).contains("renderDistance:12"))throw new IOException("Backup or preservation test failed");if(!Files.readString(target.resolve("options.txt")).contains("particles:1")||!Files.readString(target.resolve("options.txt")).contains("maxFps:120")||!Files.readString(target.resolve("config/xaero/minimap/profiles/default.cfg")).contains("display_radar = false")||!Files.readString(target.resolve("config/xaero/minimap/profiles/default.cfg")).contains("custom = 123"))throw new IOException("Performance options test failed");}
    System.out.println("OK: backup, mundo preservado e preferencias existentes mantidas.");return;
+  }
+  if(args.length==2&&args[0].equals("--test-online")){
+   Path target=validateTarget(Path.of(args[1]));if(Files.exists(target))throw new IOException("Teste exige destino inexistente.");
+   install(target,null,entries(),System.out::println,n->{});
+   if(audit(target,entries()).ready()!=109)throw new IOException("Verificação online incompleta.");
+   System.out.println("PASS: instalação online integral, 109 arquivos com SHA-512 correto.");return;
   }
   if(args.length==3&&args[0].equals("--test-offline")){
    Path target=validateTarget(Path.of(args[1]));if(Files.exists(target))throw new IOException("Teste só aceita destino inexistente.");

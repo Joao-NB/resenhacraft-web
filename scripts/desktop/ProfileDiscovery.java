@@ -61,7 +61,7 @@ final class ProfileDiscovery {
    }
    if(!v.isEmpty()&&Files.isRegularFile(launcher)&&!d.isEmpty()){
     String id=v.stream().map(p->p.getFileName().toString()).filter(s->!named(s)).findFirst().orElse(v.get(0).getFileName().toString());
-    Path game=root.resolve("ResenhaCraft");if(!found.containsKey(game)&&!Files.exists(game))add(found,new Profile(game,"Criar perfil ResenhaCraft (Minecraft Launcher)",root,id,true));
+    Path game=root.resolve("ResenhaCraft");if(!found.containsKey(game)&&(!Files.exists(game)||Files.isDirectory(game)))add(found,new Profile(game,"Criar perfil ResenhaCraft (Minecraft Launcher)",root,id,true));
    }
   }
   for(Path root:instanceRoots(home,env))for(Path instance:children(root)){
