@@ -6,7 +6,6 @@
   const chapters = Array.from(document.querySelectorAll("[data-world]"));
   const navLinks = Array.from(document.querySelectorAll("#nav a"));
   const linked = chapters.filter(chapter => navLinks.some(link => link.hash === "#" + chapter.id));
-  const rail = document.querySelector(".world-rail");
   const toggle = document.querySelector("[data-motion-toggle]");
   const label = document.querySelector("[data-motion-label]");
   const sign = document.querySelector(".sign-plant");
@@ -52,8 +51,6 @@
         else link.removeAttribute("aria-current");
       });
     }
-    const max = Math.max(1, root.scrollHeight - window.innerHeight);
-    if (rail) rail.style.setProperty("--progress", bound(window.scrollY / max, 0, 1).toFixed(5));
     const mobile = window.innerWidth <= 760;
     const amplitude = Math.min(mobile ? 25 : 54, window.innerHeight * .075);
     targetScroll = active ? bound(active.getBoundingClientRect().top * .07, -amplitude, amplitude) : 0;

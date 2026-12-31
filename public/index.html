@@ -25,14 +25,14 @@
 <meta name="twitter:title" content="Res3nhaCraft — A aventura é nossa">
 <meta name="twitter:description" content="Nossa aventura no Minecraft Java.">
 <meta name="twitter:image" content="https://resenhacraft-web.vercel.app/assets/opengraph.jpg">
-<link rel="stylesheet" href="styles.css?v=world-20261231">
+<link rel="stylesheet" href="styles.css?v=terminal-20261231">
 <link rel="preload" as="image" href="assets/valley.jpg">
-<script src="config.js?v=world-20261231" defer></script>
+<script src="config.js?v=terminal-20261231" defer></script>
 <script src="assets/modpack.js" defer></script>
-<script src="app.js?v=world-20261231" defer></script><script src="world-motion.js?v=world-20261231" defer></script>
+<script src="app.js?v=terminal-20261231" defer></script><script src="world-motion.js?v=terminal-20261231" defer></script>
 </head>
 <body>
-<div class="world-rail" aria-hidden="true"><span class="rail-track"></span><span class="rail-grass"></span></div>
+<div id="top" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
 <div class="scenery" aria-hidden="true">
   <div class="scene scene-valley active" data-layer="valley"></div>
@@ -40,7 +40,7 @@
   <div class="scene scene-farm" data-layer="farm"></div>
   <div class="scene-shade"></div>
 </div>
-<header id="top" class="header">
+<header class="header">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="Res3nhaCraft — início">
       <span class="brand-block" aria-hidden="true"></span>
@@ -105,16 +105,16 @@
 </section>
 <section id="download" class="chapter download-section" data-world="valley" aria-labelledby="download-title">
   <div class="container download-inner">
-    <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>Escolha seu sistema e abra o instalador gráfico. Ele encontra o perfil, prepara os arquivos oficiais e configura seu inventário.</p></div>
+    <div class="chapter-heading reveal"><p class="eyebrow">Prepare-se para a jornada</p><h2 id="download-title">Seu inventário<br>começa aqui.</h2><p>Escolha seu sistema e abra o instalador. No Linux, use a interface gráfica ou o terminal. Ele encontra o perfil, prepara os arquivos oficiais e configura seu inventário.</p></div>
     <div class="download-card panel reveal">
       <div class="file-row"><span class="chest-icon" aria-hidden="true"></span><div><h3>Res3nhaCraft <span data-version>2.1.0</span></h3><p><span data-count>104</span> mods · 5 pacotes de recursos · Windows e Linux</p></div></div>
       <div class="pack-contents"><span>Mods</span><span>Pacotes de recursos</span><span>Configurações</span><span>Teclas</span><span>Backup</span></div>
-      <a class="loot-download" data-download href="assets/ResenhaCraft-Installer-Windows.exe" download>
+      <a class="loot-download" data-download href="assets/ResenhaCraft-Installer-Windows.exe?v=2.1.1" download>
         <span class="loot-chest" aria-hidden="true"><span class="loot-item"></span><span class="loot-spark spark-a"></span><span class="loot-spark spark-b"></span><span class="loot-spark spark-c"></span><span class="loot-lid"></span><span class="loot-base"></span><span class="loot-lock"></span></span>
         <span class="loot-text"><strong>Instalar no Windows</strong><small>Aplicativo gráfico · .exe</small></span><span class="loot-arrow" aria-hidden="true">↓</span>
       </a>
-      <div class="platform-options"><a class="button button-secondary" href="assets/ResenhaCraft-Installer.jar" download>Linux / Java <span aria-hidden="true">↓</span></a><a class="inline-link" href="#passo-1">Como usar</a></div>
-      <p class="file-note">Os arquivos são baixados das fontes oficiais e conferidos antes de instalar. Cerca de <span data-size>443 MiB</span> após o preparo. Recomendado: Java 21. Se alguma fonte estiver indisponível, o instalador informa a pendência e aceita o pacote offline da administração. <a class="inline-link" href="assets/installer-sha256.txt" download>Verificação SHA-256</a>.</p>
+      <div class="platform-options"><a class="button button-secondary" href="assets/ResenhaCraft-Installer.jar?v=2.1.1" download="ResenhaCraft-Installer.jar">Linux / Java <span aria-hidden="true">↓</span></a><a class="inline-link" href="#passo-1">Como usar</a></div>
+      <p class="file-note">Os arquivos são baixados das fontes oficiais e conferidos antes de instalar. Cerca de <span data-size>443 MiB</span> após o preparo. Recomendado: Java 21. Se alguma fonte estiver indisponível, o instalador informa a pendência e aceita o pacote offline da administração. <a class="inline-link" href="assets/installer-sha256.txt?v=2.1.1" download>Verificação SHA-256</a>.</p>
     </div>
   </div>
 </section>
@@ -130,7 +130,7 @@
       <article class="step guide-step" id="passo-1"><div class="guide-copy">
         <span class="quest-number">01</span><h3>Abra o instalador e confirme o perfil</h3>
         <p>Feche o Minecraft e o launcher. Baixe o instalador do seu sistema e abra-o. Ele procura automaticamente o perfil <strong>Minecraft 1.21.1 + NeoForge 21.1.269</strong>. Confira o caminho exibido; se houver vários perfis, escolha o seu.</p>
-        <div class="platform-help"><strong>Windows</strong><span>Abra o arquivo .exe.</span><strong>Linux</strong><span>Abra o .jar com Java. Se necessário, abra o terminal na pasta do download e execute:</span><code class="command-line">java -jar ResenhaCraft-Installer.jar</code></div>
+        <div class="platform-help"><strong>Windows</strong><span>Abra o arquivo .exe.</span><strong>Linux</strong><span>Baixe o JAR atualizado. Abra a pasta onde o arquivo foi salvo e, no terminal dessa pasta, execute:</span><div class="command-wrap"><code class="command-line">java -jar ResenhaCraft-Installer.jar --terminal</code><button type="button" class="quiet-button command-copy" data-copy="java -jar ResenhaCraft-Installer.jar --terminal">Copiar</button></div><span class="linux-help">Escolha o número do perfil e confirme com <strong>s</strong>. O modo terminal funciona sem interface gráfica. Se preferir a janela, execute sem <code>--terminal</code>; o instalador detecta automaticamente quando ela não pode abrir.</span></div>
         <details class="guide-details"><summary>O instalador não encontrou meu perfil ou falta Java</summary><p>Instale o <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener">Java 21</a>, se necessário. Abra o Minecraft Java 1.21.1 uma vez. No instalador, clique em <strong>Instalar NeoForge</strong> e execute o JAR oficial em modo Install client (ou selecione NeoForge 21.1.269 no seu launcher). Feche o launcher e clique em Detectar novamente. Se usar uma pasta personalizada, clique em Escolher pasta e selecione a instância correta.</p><p>O Minecraft Launcher pode receber um novo perfil isolado automaticamente se o NeoForge já estiver instalado. No Prism e em outros launchers, crie ou selecione a instância da versão indicada.</p></details>
         <label class="quest-check"><input type="checkbox" data-step="profile"><span>Perfil confirmado</span></label>
       </div><figure class="guide-figure"><a class="shot-link" href="assets/installer-profile.png" target="_blank" rel="noopener" aria-label="Ampliar captura da escolha do perfil"><img class="installer-shot" src="assets/installer-profile.png" alt="Interface real do instalador: lista de perfis detectados e contagem de arquivos já corretos, faltantes e a corrigir." loading="lazy"></a><figcaption>Captura real do instalador em um perfil de teste. Clique para ampliar.</figcaption></figure></article>
@@ -169,7 +169,7 @@
     <div class="faq-list panel">
       <details><summary>Preciso instalar cada mod separadamente?</summary><p>O instalador verifica o seu perfil e reaproveita arquivos com SHA-512 correto. Arquivos faltantes são buscados nas fontes oficiais; caso alguma fonte esteja indisponível, ele exibe as pendências. Só prossiga quando todos os arquivos forem validados. A lista corresponde ao perfil 2.1.0, com correção do Steam ’n’ Rails e sem Visuality, Particular e AmbientSounds. Radar de entidades desativado, iluminação dinâmica rápida e partículas reduzidas.</p></details>
       <details><summary>Posso usar qualquer launcher?</summary><p>Use um launcher de Minecraft Java que suporte NeoForge 21.1.269 e Minecraft 1.21.1. Confira o diretório real do perfil e o Java 21.</p></details>
-      <details><summary>O jogo abriu com erro ao carregar mods.</summary><p>Confirme que o instalador concluiu a verificação, sem JARs antigos misturados. Compare a versão do Minecraft e do NeoForge. Envie ao administrador o erro completo ou o arquivo logs/latest.log do perfil.</p></details>
+      <details><summary>O instalador não abre no Linux (HeadlessException).</summary><p>Baixe a versão atualizada e, na pasta do arquivo, execute <code>java -jar ResenhaCraft-Installer.jar --terminal</code>. Ela funciona sem X11 e sem interface gráfica. Não use sudo. Se não houver perfil compatível, crie uma instância de Minecraft 1.21.1 + NeoForge 21.1.269 no seu launcher antes de tentar novamente.</p></details><details><summary>O jogo abriu com erro ao carregar mods.</summary><p>Confirme que o instalador concluiu a verificação, sem JARs antigos misturados. Compare a versão do Minecraft e do NeoForge. Envie ao administrador o erro completo ou o arquivo logs/latest.log do perfil.</p></details>
       <details><summary>O modpack vai apagar meus mundos?</summary><p>O pacote não inclui arquivos de mundos. Use o perfil separado do tutorial e preserve seus saves e backups.</p></details>
       <details><summary>O servidor deu tempo limite.</summary><p>Verifique se ele está ligado, se o endereço está correto e se o cliente possui as versões exatas. Não altere as versões dos mods por conta própria. Informe o horário e o erro ao administrador.</p></details>
     </div>

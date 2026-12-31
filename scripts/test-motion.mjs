@@ -54,7 +54,12 @@ try {
   assert.equal(await page.locator('.progress-track').getAttribute('aria-valuenow'),'1');
   await page.locator('#reset-progress').click();
   assert.equal(await page.locator('.progress-track').getAttribute('aria-valuenow'),'0');
-  assert.ok(await page.locator('.world-rail').evaluate(el=>parseFloat(el.style.getPropertyValue('--progress'))>0));
+  assert.equal(await page.locator('.world-rail').count(),0);
+  assert.ok(await page.evaluate(()=>window.scrollY>0));
+  await page.locator('.footer a[href="#top"]').last().click();
+  await page.waitForFunction(()=>window.scrollY<2);
+  assert.ok(await page.locator('a[href*="ResenhaCraft-Installer.jar?v=2.1.1"]').count());
+  assert.ok(await page.locator('[data-copy="java -jar ResenhaCraft-Installer.jar --terminal"]').count());
   assert.deepEqual(errors,[]);
   await context.close();
   const reduced = await browser.newContext({viewport:{width:1440,height:900}, reducedMotion:'reduce'});

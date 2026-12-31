@@ -4,5 +4,5 @@ window.RESENHA_CONFIG = {
   version: "2.1.0",
   minecraft: "1.21.1",
   neoforge: "21.1.269",
-  download: "assets/ResenhaCraft-Installer-Windows.exe"
+  download: "assets/ResenhaCraft-Installer-Windows.exe?v=2.1.1"
 };

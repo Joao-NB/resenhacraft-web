@@ -115,9 +115,9 @@ html{scroll-padding-top:94px;scrollbar-color:#85b64d #281d13}
 .world-section,.farm-section,.download-section{min-height:80vh}.world-card{border:2px solid #687d4b;border-bottom:5px solid #344c2c;box-shadow:0 6px #0b1109;background:#1b2a20ef}
 .chapter-heading h2,.section-heading h2,.final-inner h2{font-family:'Segoe UI',system-ui,sans-serif;font-weight:850;letter-spacing:-.06em}
 .chapter-heading h2{font-size:clamp(42px,6vw,82px);text-shadow:0 4px 18px #0007}.chapter-heading h2 em{font-weight:750;font-style:normal}
-.world-rail{position:fixed;z-index:16;right:8px;top:24%;bottom:23%;width:8px;pointer-events:none;display:flex;align-items:center;justify-content:center;--progress:0;opacity:.95}
-.rail-track{height:100%;width:7px;border:1px solid #66502f;background:repeating-linear-gradient(0deg,#755032 0 9px,#503620 9px 20px);box-shadow:0 0 0 2px #0f190fa0}
-.rail-grass{position:absolute;top:calc(var(--progress)*100%);width:19px;height:19px;background:linear-gradient(#c1db68 0 12%,#80b543 12% 42%,#885a35 42% 100%);border:2px solid #4f381f;transform:translateY(calc(var(--progress)*-100%));box-shadow:inset 2px 2px #f1d68f45,2px 2px #0008}
+
+
+
 .install-section{background:linear-gradient(145deg,#121d16f7,#172a1df9);padding:86px 0}
 .guide-overview{padding:20px 24px;margin-bottom:34px;border:1px solid #596b4e}
 .guide-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:21px}
@@ -162,10 +162,10 @@ html{scroll-padding-top:94px;scrollbar-color:#85b64d #281d13}
 .faq-section .section-heading{align-self:start}
 @media(max-width:1120px){.brand-name{font-size:15px}.header-inner{gap:14px}.navigation a{padding:13px 8px;font-size:12px}.guide-step.step{padding:24px;gap:24px}.hero-logo{font-size:clamp(68px,14vw,145px)}}
 @media(max-width:850px){.navigation a{font-size:11px;padding:13px 6px}.header-inner{width:calc(100% - 30px);gap:8px}.brand-name{font-size:13px}.brand-block{width:28px;height:28px}.header-cta{font-size:11px;padding:10px;min-height:40px}.guide-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){html{scroll-padding-top:80px}.header-inner{height:68px;width:calc(100% - 36px)}.brand-block{width:35px;height:35px}.brand-name{font-size:15px}.navigation{top:68px;margin:0;padding:12px 18px}.navigation a{font-size:15px;padding:12px 10px}.hero{min-height:calc(100vh - 71px);min-height:calc(100svh - 71px);padding:46px 0 138px}.hero-logo{font-size:clamp(61px,15vw,118px);margin-bottom:31px}.hero-kicker{margin-bottom:23px;font-size:10px;letter-spacing:.7px}.hero-content{margin:0}.hero-tagline{font-size:29px}.hero-description{font-size:15px;margin-bottom:23px}.hero-actions{gap:12px}.hero-actions .button{min-width:0;flex:1 1 100%}.hero-foot{bottom:4px;display:none}.terrain-divider{height:64px}.sign-plant{height:128px;bottom:50px;width:min(360px,calc(100% - 30px))}.wood-sign{padding:9px 13px 12px}.sign-post{height:30px}.wood-sign strong{font-size:clamp(15px,4.5vw,20px)}.world-rail{display:none}.scene-shade{background:linear-gradient(180deg,#0c170e45,#0c170e8a 45%,#0b170ed3)}.guide-step.step{grid-template-columns:1fr;gap:20px;padding:20px 17px}.guide-overview{padding:16px}.guide-journey{gap:12px 6px}.guide-journey a{font-size:11px;gap:6px}.guide-journey a span{width:25px;height:25px;font-size:14px}.guide-resources{grid-template-columns:1fr}.guide-copy h3{font-size:24px}.guide-figure figcaption{font-size:11px}.visual-body{padding:12px}.visual-field{padding:9px 10px}.visual-transfer{padding:13px 8px;gap:5px}.visual-transfer>div{padding:6px}.visual-transfer span{font-size:10px}.visual-tag{display:none}.install-section{padding:58px 0}.specs{padding:18px 0}.world-section,.farm-section,.download-section{min-height:unset}.farm-section{min-height:68vh}.chapter-heading h2{font-size:clamp(39px,10vw,58px)}}
+@media(max-width:760px){html{scroll-padding-top:80px}.header-inner{height:68px;width:calc(100% - 36px)}.brand-block{width:35px;height:35px}.brand-name{font-size:15px}.navigation{top:68px;margin:0;padding:12px 18px}.navigation a{font-size:15px;padding:12px 10px}.hero{min-height:calc(100vh - 71px);min-height:calc(100svh - 71px);padding:46px 0 138px}.hero-logo{font-size:clamp(61px,15vw,118px);margin-bottom:31px}.hero-kicker{margin-bottom:23px;font-size:10px;letter-spacing:.7px}.hero-content{margin:0}.hero-tagline{font-size:29px}.hero-description{font-size:15px;margin-bottom:23px}.hero-actions{gap:12px}.hero-actions .button{min-width:0;flex:1 1 100%}.hero-foot{bottom:4px;display:none}.terrain-divider{height:64px}.sign-plant{height:128px;bottom:50px;width:min(360px,calc(100% - 30px))}.wood-sign{padding:9px 13px 12px}.sign-post{height:30px}.wood-sign strong{font-size:clamp(15px,4.5vw,20px)}.scene-shade{background:linear-gradient(180deg,#0c170e45,#0c170e8a 45%,#0b170ed3)}.guide-step.step{grid-template-columns:1fr;gap:20px;padding:20px 17px}.guide-overview{padding:16px}.guide-journey{gap:12px 6px}.guide-journey a{font-size:11px;gap:6px}.guide-journey a span{width:25px;height:25px;font-size:14px}.guide-resources{grid-template-columns:1fr}.guide-copy h3{font-size:24px}.guide-figure figcaption{font-size:11px}.visual-body{padding:12px}.visual-field{padding:9px 10px}.visual-transfer{padding:13px 8px;gap:5px}.visual-transfer>div{padding:6px}.visual-transfer span{font-size:10px}.visual-tag{display:none}.install-section{padding:58px 0}.specs{padding:18px 0}.world-section,.farm-section,.download-section{min-height:unset}.farm-section{min-height:68vh}.chapter-heading h2{font-size:clamp(39px,10vw,58px)}}
 @media(max-width:360px){.hero-logo{font-size:55px}.visual-transfer{grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr)}.visual-transfer .visual-folder{width:13px}.visual-transfer span{font-size:9px}.guide-journey a{align-items:flex-start}.hero-actions{width:100%}}
 
-@media(forced-colors:active){html{scrollbar-color:auto}.world-rail{display:none}.wood-sign,.button,.guide-step{border:2px solid ButtonText}.hero-logo>span{-webkit-text-stroke:0;text-shadow:none;color:CanvasText}}
+@media(forced-colors:active){html{scrollbar-color:auto}.wood-sign,.button,.guide-step{border:2px solid ButtonText}.hero-logo>span{-webkit-text-stroke:0;text-shadow:none;color:CanvasText}}
 /* RPG 2.0 — original timber, brass and moss treatment. */
 :root{--brass:#bca46b;--brass-light:#e2ce9b;--ink:#191a12;--moss:#72954a}
 .header{background:linear-gradient(180deg,#272c21 0,#181d17 53%,#101610 100%);border-top:3px solid #76613c;border-bottom:4px double #ad925b;box-shadow:0 6px 0 #0b110bc4,0 14px 30px #0006}
@@ -280,3 +280,13 @@ html[data-motion="off"] .wood-sign:hover,html[data-motion="off"] .wood-sign:acti
 }
 
 html[data-motion="off"]{scroll-behavior:auto!important}
+
+/* Single native vertical scrollbar; the browser controls its scrolling. */
+#top{height:0;scroll-margin:0}
+html{overflow-x:hidden;scrollbar-color:#85b64d #281d13}
+body{overflow-x:clip}
+.command-wrap{display:flex;align-items:center;gap:8px;min-width:0;grid-column:1/-1;flex-wrap:wrap}
+.command-wrap .command-line{flex:1;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.command-copy{flex:none;border:1px solid #6e8a57;padding:8px}
+.linux-help{grid-column:1/-1;font-size:12px;line-height:1.55}
+@media(forced-colors:active){html{scrollbar-color:auto}}

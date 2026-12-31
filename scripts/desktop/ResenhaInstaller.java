@@ -252,8 +252,98 @@ public class ResenhaInstaller {
  }
  static void snapshot(JPanel root,Path file)throws IOException{root.setSize(940,740);layout(root);BufferedImage image=new BufferedImage(root.getWidth(),root.getHeight(),BufferedImage.TYPE_INT_RGB);Graphics2D g=image.createGraphics();root.printAll(g);g.dispose();ImageIO.write(image,"png",file.toFile());}
  static void layout(Component c){if(c instanceof Container x){x.doLayout();for(Component child:x.getComponents())layout(child);}}
+
+ static void terminalHelp(){
+  System.out.println("Res3nhaCraft - instalador 2.1.1 (modpack 2.1.0)");
+  System.out.println("java -jar ResenhaCraft-Installer.jar --terminal");
+  System.out.println("  --list-profiles           listar perfis compatíveis sem alterar arquivos");
+  System.out.println("  --profile \"PASTA\"        selecionar um perfil confirmado");
+  System.out.println("  --source \"ZIP ou pasta\"  usar arquivos locais, se necessário");
+  System.out.println("  --help                   mostrar a ajuda");
+ }
+ static String ask(BufferedReader reader,String prompt)throws IOException{
+  System.out.print(prompt);System.out.flush();String answer=reader.readLine();
+  if(answer==null)throw new EOFException("Entrada encerrada. Nenhum arquivo foi alterado nesta etapa.");
+  return answer.trim();
+ }
+ static void printProfiles(List<ProfileDiscovery.Profile> found){
+  for(int i=0;i<found.size();i++){var p=found.get(i);System.out.println("  "+(i+1)+") "+p.label()+"\n     "+p.dir());}
+ }
+ static void profileHelp(){
+  System.out.println("Nenhum perfil confirmado para Minecraft "+MC+" / NeoForge "+LOADER+".");
+  System.out.println("1. Abra o launcher gráfico e instale Minecraft Java "+MC+" com NeoForge "+LOADER+".");
+  System.out.println("2. Se usar Prism Launcher ou Modrinth App, crie uma instância com essas versões.");
+  System.out.println("3. Feche o launcher e execute o instalador novamente.");
+  System.out.println("NeoForge oficial: https://neoforged.net/");
+  System.out.println("Se usar um diretório personalizado, informe o caminho da instância pelo terminal.");
+ }
+ static int terminal(String[] args)throws Exception{
+  boolean list=false;Path requested=null,source=null;
+  for(int i=0;i<args.length;i++){
+   switch(args[i]){
+    case "--terminal" -> {}
+    case "--help","-h" -> {terminalHelp();return 0;}
+    case "--list-profiles" -> list=true;
+    case "--profile" -> {if(++i>=args.length)throw new IOException("Informe o caminho após --profile.");requested=Path.of(args[i]);}
+    case "--source" -> {if(++i>=args.length)throw new IOException("Informe o caminho após --source.");source=Path.of(args[i]).toAbsolutePath().normalize();}
+    default -> throw new IOException("Opção desconhecida: "+args[i]+". Use --help.");
+   }
+  }
+  System.out.println("\nRES3NHACRAFT | Instalação pelo terminal");
+  System.out.println("Minecraft "+MC+" | NeoForge "+LOADER+" | Modpack 2.1.0");
+  System.out.println("Use Java 21 para jogar. O instalador não precisa de interface gráfica, sudo ou X11.\n");
+  List<ProfileDiscovery.Profile> found=profiles();
+  printProfiles(found);
+  if(list){if(found.isEmpty())profileHelp();return 0;}
+  BufferedReader reader=new BufferedReader(new InputStreamReader(System.in,StandardCharsets.UTF_8));
+  ProfileDiscovery.Profile chosen=null;
+  if(requested!=null){
+   chosen=ProfileDiscovery.manual(requested,found);
+   if(chosen==null)throw new IOException("Não foi possível confirmar a pasta informada e a versão exata do NeoForge.");
+  }else{
+   if(found.isEmpty())profileHelp();
+   while(chosen==null){
+    String answer=ask(reader,found.isEmpty()?"Caminho completo do perfil (ou q para sair): ":"Escolha o número do perfil, p para informar outro caminho, ou q para sair: ");
+    if(answer.equalsIgnoreCase("q")){System.out.println("Cancelado.");return 0;}
+    if(answer.equalsIgnoreCase("p"))answer=ask(reader,"Caminho completo do perfil: ");
+    if(answer.equalsIgnoreCase("q"))return 0;
+    if(answer.isEmpty())continue;
+    try{
+     if(answer.matches("[0-9]+")){int n=Integer.parseInt(answer);if(n>=1&&n<=found.size())chosen=found.get(n-1);}
+     else{
+      if(answer.startsWith("~/"))answer=HOME.resolve(answer.substring(2)).toString();
+      if(answer.length()>1&&answer.startsWith("\"")&&answer.endsWith("\""))answer=answer.substring(1,answer.length()-1);
+      chosen=ProfileDiscovery.manual(Path.of(answer),found);
+     }
+    }catch(IllegalArgumentException ignored){}
+    if(chosen==null)System.out.println("Perfil inválido. Confirme Minecraft "+MC+" e NeoForge "+LOADER+".");
+   }
+  }
+  Path target=validateTarget(chosen.dir());
+  if(source!=null&&!Files.exists(source))throw new IOException("Origem local não encontrada: "+source);
+  List<Entry> all=entries();Audit before=audit(target,all);
+  System.out.println("\nDestino confirmado: "+target);
+  System.out.println(before.message());
+  System.out.printf(Locale.ROOT,"Arquivos faltantes ou incorretos: %.1f MiB (o cache pode reduzir o download).%n",before.bytes()/1048576.0);
+  if(chosen.create())System.out.println("Será criado um perfil ResenhaCraft isolado no Minecraft Launcher.");
+  System.out.println("Feche o Minecraft e o launcher. Extras e arquivos substituídos serão guardados em backup; saves preservados.");
+  String confirm=ask(reader,"Instalar neste perfil? [s/N]: ");
+  if(!Set.of("s","sim","y","yes").contains(confirm.toLowerCase(Locale.ROOT))){System.out.println("Cancelado. Nada alterado no perfil.");return 0;}
+  if(ProfileDiscovery.manual(target,profiles())==null)throw new IOException("O perfil mudou. Execute o instalador novamente.");
+  int[] last={-10};
+  install(target,source,all,System.out::println,n->{if(n==100||n>=last[0]+10){System.out.println("Progresso: "+n+"%");last[0]=n;}});
+  ProfileDiscovery.create(chosen);
+  Audit after=audit(target,all);
+  if(after.ready()!=109||after.extras()!=0)throw new IOException("Verificação final incompleta.");
+  System.out.println("\nSUCESSO: 109 de 109 arquivos verificados. Nenhuma pendência.");
+  System.out.println("Abra o launcher, selecione o perfil confirmado e jogue. IP: "+IP);
+  return 0;
+ }
+ static void runTerminal(String[] args){
+  try{int code=terminal(args);if(code!=0)System.exit(code);}
+  catch(Exception error){System.err.println("\nInstalação não concluída: "+error.getMessage());System.err.println("Corrija a pendência e execute novamente. Os arquivos válidos ficam no cache.");System.exit(1);}
+ }
  public static void main(String[] args)throws Exception{
-  UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
   if(args.length>0&&args[0].equals("--self-test")){
    if(entries().size()!=109||!mergeOptions("renderDistance:12\nkey_a:x\n","key_a:y\n","renderDistance:8\n").equals("renderDistance:12\nkey_a:y\n")||!asMap(new Json("{\"ok\":[1,true,\"test\"]}").parse()).containsKey("ok"))throw new Exception("Self-test failed");
    System.out.println("OK: manifesto, opções e JSON; "+resource("configs.txt").lines().count()+" configs.");return;
@@ -275,7 +365,17 @@ public class ResenhaInstaller {
    Path target=validateTarget(Path.of(args[1]));if(Files.exists(target))throw new IOException("Teste só aceita destino inexistente.");
    install(target,Path.of(args[2]),entries(),System.out::println,n->{});System.out.println("OK: instalação integral em pasta de teste.");return;
   }
-  if(args.length==2&&args[0].equals("--screenshots")){Path dir=Path.of(args[1]);Files.createDirectories(dir);SwingUtilities.invokeAndWait(()->{try{Screen v=new Screen(null,false);ProfileDiscovery.Profile sample=new ProfileDiscovery.Profile(Path.of("C:/Users/Jogador/AppData/Roaming/.minecraft/versions/ResenhaCraft"),"Perfil ResenhaCraft",null,"ResenhaCraft",false);v.refreshing=true;v.selector.addItem(sample);v.refreshing=false;v.select(sample);v.showAudit(new Audit(93,12,4,2,62000000L));snapshot(v.root,dir.resolve("installer-profile.png"));v.busy(true);v.status.setText("Baixando e verificando arquivos...");v.bar.setValue(64);v.log.setText("93 arquivos já corretos.\n12 arquivos faltando; 4 precisam de correção.\nBaixando da fonte oficial...\nVerificando SHA-512 antes de alterar o perfil.\n");snapshot(v.root,dir.resolve("installer-installing.png"));v.finished();snapshot(v.root,dir.resolve("installer-done.png"));}catch(Exception e){throw new RuntimeException(e);}});return;}
-  SwingUtilities.invokeLater(()->{try{JFrame f=new JFrame("Res3nhaCraft • Instalador");f.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);f.setIconImage(ImageIO.read(ResenhaInstaller.class.getResource("/icon.png")));Screen screen=new Screen(f,true);f.setContentPane(screen.root);f.addWindowListener(new WindowAdapter(){public void windowClosing(WindowEvent e){if(!screen.working)f.dispose();else JOptionPane.showMessageDialog(f,"Aguarde a verificação/instalação terminar para fechar.");}});f.setMinimumSize(new Dimension(880,710));f.setSize(960,770);f.setLocationRelativeTo(null);f.setVisible(true);}catch(Exception e){JOptionPane.showMessageDialog(null,e.toString());}});
+  if(args.length==2&&args[0].equals("--screenshots")){UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());Path dir=Path.of(args[1]);Files.createDirectories(dir);SwingUtilities.invokeAndWait(()->{try{Screen v=new Screen(null,false);ProfileDiscovery.Profile sample=new ProfileDiscovery.Profile(Path.of("C:/Users/Jogador/AppData/Roaming/.minecraft/versions/ResenhaCraft"),"Perfil ResenhaCraft",null,"ResenhaCraft",false);v.refreshing=true;v.selector.addItem(sample);v.refreshing=false;v.select(sample);v.showAudit(new Audit(93,12,4,2,62000000L));snapshot(v.root,dir.resolve("installer-profile.png"));v.busy(true);v.status.setText("Baixando e verificando arquivos...");v.bar.setValue(64);v.log.setText("93 arquivos já corretos.\n12 arquivos faltando; 4 precisam de correção.\nBaixando da fonte oficial...\nVerificando SHA-512 antes de alterar o perfil.\n");snapshot(v.root,dir.resolve("installer-installing.png"));v.finished();snapshot(v.root,dir.resolve("installer-done.png"));}catch(Exception e){throw new RuntimeException(e);}});return;}
+  if(args.length>0 || GraphicsEnvironment.isHeadless()){
+   if(args.length==0)System.out.println("Ambiente sem interface gráfica detectado. Iniciando modo terminal.");
+   runTerminal(args);return;
+  }
+  try{
+   UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+   SwingUtilities.invokeAndWait(()->{JFrame f=new JFrame("Res3nhaCraft • Instalador");try{f.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);f.setIconImage(ImageIO.read(ResenhaInstaller.class.getResource("/icon.png")));Screen screen=new Screen(f,true);f.setContentPane(screen.root);f.addWindowListener(new WindowAdapter(){public void windowClosing(WindowEvent e){if(!screen.working)f.dispose();else JOptionPane.showMessageDialog(f,"Aguarde a verificação/instalação terminar para fechar.");}});f.setMinimumSize(new Dimension(880,710));f.setSize(960,770);f.setLocationRelativeTo(null);f.setVisible(true);}catch(Exception e){f.dispose();throw new RuntimeException(e);}});
+  }catch(Exception | LinkageError | AWTError e){
+   System.err.println("Não foi possível abrir a interface gráfica. Iniciando modo terminal.");
+   runTerminal(new String[]{"--terminal"});
+  }
  }
 }

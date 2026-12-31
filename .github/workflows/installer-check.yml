@@ -24,9 +24,26 @@ jobs:
           java -Djava.awt.headless=true -cp /tmp/rc-classes:scripts/desktop/resources InstallerTests --detect-only /tmp/rc-profiles
       - name: Verificar fontes oficiais por SHA-512
         run: python3 scripts/desktop/check-sources.py
-      - name: Instalação online completa em perfil Linux limpo
+      - name: Instalação interativa completa sem interface gráfica
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/resenha-online-home
-          java -Djava.awt.headless=true -Duser.home=/tmp/resenha-online-home -jar public/assets/ResenhaCraft-Installer.jar --test-online /tmp/resenha-online-home/.minecraft/ResenhaCraft
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          home=/tmp/resenha-terminal-home
+          instance="$home/.local/share/PrismLauncher/instances/ResenhaCraft"
+          target="$instance/.minecraft"
+          mkdir -p "$target"
+          printf '%s' '{"components":[{"uid":"net.minecraft","version":"1.21.1"},{"uid":"net.neoforged","version":"21.1.269"}]}' > "$instance/mmc-pack.json"
+          jar=public/assets/ResenhaCraft-Installer.jar
+          env -u DISPLAY -u WAYLAND_DISPLAY java -Duser.home="$home" -jar "$jar" --list-profiles | tee /tmp/profiles.txt
+          grep -q 'Prism / MultiMC' /tmp/profiles.txt
+          printf '1\nn\n' | env -u DISPLAY -u WAYLAND_DISPLAY java -Djava.awt.headless=true -Duser.home="$home" -jar "$jar"
+          test ! -d "$target/mods"
+          printf '1\ns\n' | env -u DISPLAY -u WAYLAND_DISPLAY java -Djava.awt.headless=true -Duser.home="$home" -jar "$jar" | tee /tmp/resenha-terminal.log
+          grep -q 'SUCESSO: 109 de 109 arquivos verificados' /tmp/resenha-terminal.log
+          test "$(find "$target/mods" -maxdepth 1 -type f -name '*.jar' | wc -l)" -eq 104
+          test "$(find "$target/resourcepacks" -maxdepth 1 -type f | wc -l)" -eq 5
+          printf 's\n' | env -u DISPLAY -u WAYLAND_DISPLAY java -Duser.home="$home" -jar "$jar" --terminal --profile "$target" | tee /tmp/resenha-repeat.log
+          grep -q 'SUCESSO: 109 de 109 arquivos verificados' /tmp/resenha-repeat.log

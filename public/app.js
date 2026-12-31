@@ -53,6 +53,13 @@
   document.querySelectorAll("[data-copy-server]").forEach(el=>el.addEventListener("click",()=>copy(server,el)));
   document.querySelectorAll("[data-copy]").forEach(el=>el.addEventListener("click",()=>copy(el.dataset.copy,el)));
 
+  // The sticky header is not a reliable scroll target. Use the document origin.
+  document.querySelectorAll('a[href="#top"]').forEach(link=>link.addEventListener("click",event=>{
+    event.preventDefault();
+    window.scrollTo({top:0,left:0,behavior:document.documentElement.dataset.motion==="off"?"auto":"smooth"});
+    try{history.replaceState(null,"",location.pathname+location.search+"#top");}catch{}
+  }));
+
   const menu=document.querySelector(".menu-toggle"),nav=document.querySelector("#nav");
   function closeMenu(){menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Abrir menu");nav.classList.remove("open");}
   menu.addEventListener("click",()=>{
